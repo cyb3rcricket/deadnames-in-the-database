@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it using this metadata."
+title: "Deadnames in the Database"
+type: dataset
+version: 0.1.0
+authors:
+  - family-names: "Tommi"
+    # Preferred public name. A fuller name and ORCID can be added if provided.
+abstract: >-
+  Development-stage materials for a proposed scoping review and sociotechnical
+  analysis of chosen-name failures in U.S. healthcare information systems.
+keywords:
+  - transgender health
+  - healthcare information systems
+  - chosen name
+  - electronic health records
+  - sociotechnical systems
+license: CC-BY-4.0

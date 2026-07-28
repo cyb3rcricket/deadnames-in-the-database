@@ -1,0 +1,22 @@
+# Private local context
+.codex/
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Local exports and temporary working files
+*.tmp
+*.bak
+*.autosave
+
+# Copyrighted or private reference-library files
+references/private/
+references/*.pdf
+
+# Common citation-manager databases and attachments
+*.sqlite
+*.bib.bak
