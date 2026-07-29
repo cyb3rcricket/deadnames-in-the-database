@@ -114,7 +114,7 @@ file until run.
 | Column | Meaning | Allowed or recommended values |
 | --- | --- | --- |
 | `search_id` | Stable identifier for one run. | `S001` format. |
-| `database` | Database, website, and platform searched. | Exact recognizable name. |
+| `platform` | Database, website, platform, or search tool used. | Exact recognizable name. |
 | `search_date` | Calendar date the search was run. | `YYYY-MM-DD`. |
 | `exact_query` | Query copied exactly from the platform. | Quoted CSV text when it contains commas or quotation marks. |
 | `filters` | Limits applied during the search. | Exact filters; use `none` if none. |
@@ -122,4 +122,4 @@ file until run.
 | `result_count` | Results displayed by the platform at that time. | Nonnegative integer or `not_reported_by_platform`; never estimate. |
 | `export_format` | Format of the saved search export. | Exact recognizable format, or `no_export` with explanation in notes. |
 | `export_filename` | Filename of the saved export. | A safe relative filename; use `no_export` with explanation in notes. |
-| `notes` | Errors, platform behavior, strategy changes, and follow-up context. | Free text; link related search IDs. |
+| `notes` | Supplemental context not given its own column. | Free text; may record searcher, purpose, platform coverage, errors, unusual behavior, useful terms, duplicate overlap, strategy changes, and follow-up; link related search IDs. |

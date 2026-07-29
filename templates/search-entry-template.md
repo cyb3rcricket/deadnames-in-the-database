@@ -5,7 +5,7 @@ platform; do not estimate or reconstruct details later. A rerun receives a new
 search ID.
 
 - **Search ID:** <!-- Example format: S001 -->
-- **Database, website, or platform:**
+- **Platform:** <!-- Database, website, platform, or search tool. -->
 - **Search date:** <!-- YYYY-MM-DD -->
 - **Searcher:**
 - **Purpose of this search:**
@@ -18,8 +18,8 @@ Paste the exact query here, including punctuation, field tags, and operators.
 
 ## Limits and output
 
-- **Filters or limits:** <!-- Write "none" if none. -->
-- **Result order or sort:** <!-- Copy the platform label, or not_reported_by_platform. -->
+- **Filters:** <!-- Record all filters or limits; write "none" if none. -->
+- **Result order:** <!-- Copy the platform label, or not_reported_by_platform. -->
 - **Result count:** <!-- Observed count, or not_reported_by_platform. -->
 - **Export format:**
 - **Export filename:**
