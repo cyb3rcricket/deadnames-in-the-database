@@ -35,18 +35,35 @@ evidence available, the concepts used, and the gaps that remain. Here,
 organizations, and rules work together.
 
 The initial scope is the United States and material published from January 1,
-2010, through the final search date. Earlier foundational sources may be added
-through citation tracing when relevant. Empirical studies, reviews, standards,
-government publications, implementation reports, professional guidance, and
-commentary will be identified by type and will not be treated as equally strong
-evidence. See [PROTOCOL.md](PROTOCOL.md) for the proposed methods.
+2010, through the final search date. The five-source pilot will apply that date
+range without exceptions; possible pre-2010 foundational sources are deferred
+until later citation tracing and protocol review.
+
+Formal inclusion requires an explicit, extractable connection among
+transgender or gender-diverse people, chosen-name or former-name handling, and
+a healthcare information system, setting, document, standard, or workflow.
+Formal evidence must also have a documented U.S. connection. Non-healthcare
+material may be retained as background but will not be represented as included
+review evidence.
+
+Journal and review articles, standards, government documents, implementation
+reports, professional guidance, and commentary or editorials will be identified
+by broad document type. Research methods will be recorded separately.
+Commentary may provide context but will not be presented as empirical findings.
+See [PROTOCOL.md](PROTOCOL.md) for the complete Draft 0.2 methods.
+
+The first pilot will use one documented PubMed search and five nonduplicate,
+full-text candidate sources selected in search-result order after
+human-approved title-and-abstract screening. The candidates do not all have to
+receive final inclusion after full-text review.
 
 ## Current status
 
-The repository is in the **planning and protocol-development stage**. Searches
-have not yet been run, sources have not been screened, and findings have not
-been established. All findings remain preliminary until a numbered project
-release is published.
+The repository is in the **Draft 0.2 pre-pilot stage**. The eligibility rules,
+pilot selection method, screening records, and claim-level extraction structure
+have been clarified. Searches have not yet been run, sources have not been
+screened, and findings have not been established. All findings remain
+preliminary until a numbered project release is published.
 
 ## Repository map
 
@@ -60,7 +77,9 @@ release is published.
 - `references/` records citation-management rules and may contain public
   reference materials.
 - `PROTOCOL.md` defines the proposed review plan.
-- `SEARCH_LOG.md` documents searches exactly as they are conducted.
+- `SEARCH_LOG.md` and `data/search-results-register.csv` document each search's
+  platform, date, exact query, filters, result order, result count, and export
+  details when the search is conducted.
 - `MANUSCRIPT.md` is a structured outline, not a completed paper.
 
 The local `.codex/` directory contains private working context. It is ignored by

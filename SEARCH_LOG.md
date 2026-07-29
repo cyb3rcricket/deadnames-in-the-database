@@ -12,7 +12,8 @@ The structured companion file is `data/search-results-register.csv`.
 For every search:
 
 1. Assign a unique sequential ID such as `S001`.
-2. Name the database, website, platform, or search tool precisely.
+2. Name the database, website, platform, or search tool precisely in the
+   `platform` field.
 3. Use the calendar date on which the search was run.
 4. Copy the exact query, including punctuation, field tags, and operators.
 5. Record every filter or limit separately.
@@ -35,21 +36,151 @@ angle brackets only after replacing it with observed information.
 
 ### Search `<ID>`
 
-- **Database or website:** `<name and platform>`
+- **Platform:** `<database, website, platform, or search tool>`
 - **Search date:** `<YYYY-MM-DD>`
-- **Exact search terms:**
+- **Exact query:**
 
   ```text
   <paste the complete query exactly>
   ```
 
-- **Filters or limits:** `<all filters, or "none">`
-- **Result order or sort:** `<platform label, or not_reported_by_platform>`
-- **Number of results:** `<observed count>`
-- **Export format and filename:** `<format and local filename, or reason none>`
+- **Filters:** `<all filters or limits, or "none">`
+- **Result order:** `<platform label, or not_reported_by_platform>`
+- **Result count:** `<observed count>`
+- **Export format:** `<format, or no_export with reason in notes>`
+- **Export filename:** `<local filename, or no_export with reason in notes>`
 - **Notes:** `<coverage, errors, terminology, or other observations>`
 - **Follow-up searches:** `<planned searches; clearly mark as not yet run>`
 - **Strategy changes:** `<what changed, compared with which search, and why>`
+
+## Planned searches awaiting approval
+
+### Planned search `S001` — not run
+
+- **Approval status:** Approved before execution; not yet run.
+- **Approved by:** Tommi
+- **Approval date:** 2026-07-28
+- **Platform:** PubMed
+- **Planned execution date:** 2026-07-28. If the search is run on a later date,
+  change the upper publication-date limit and export filename, then obtain
+  approval again before running it.
+- **Purpose:** Identify candidates for the five-source protocol and workflow
+  pilot.
+- **Exact query:**
+
+  ```text
+  (
+    "Transgender Persons"[MeSH Terms]
+    OR "Gender-Nonconforming Persons"[MeSH Terms]
+    OR transgender*[Title/Abstract]
+    OR transsexual*[Title/Abstract]
+    OR "gender diverse"[Title/Abstract]
+    OR "gender-diverse"[Title/Abstract]
+    OR "gender minority"[Title/Abstract]
+    OR "gender minorities"[Title/Abstract]
+    OR nonbinary[Title/Abstract]
+    OR "non-binary"[Title/Abstract]
+    OR "gender nonconforming"[Title/Abstract]
+    OR "gender non-conforming"[Title/Abstract]
+    OR transfeminine[Title/Abstract]
+    OR transmasculine[Title/Abstract]
+    OR "trans feminine"[Title/Abstract]
+    OR "trans masculine"[Title/Abstract]
+    OR "trans person"[Title/Abstract]
+    OR "trans people"[Title/Abstract]
+    OR "trans patient"[Title/Abstract]
+    OR "trans patients"[Title/Abstract]
+    OR TGD[Title/Abstract]
+  )
+  AND
+  (
+    "chosen name"[Title/Abstract]
+    OR "chosen names"[Title/Abstract]
+    OR "preferred name"[Title/Abstract]
+    OR "preferred names"[Title/Abstract]
+    OR "affirmed name"[Title/Abstract]
+    OR "affirmed names"[Title/Abstract]
+    OR "used name"[Title/Abstract]
+    OR "used names"[Title/Abstract]
+    OR "name to use"[Title/Abstract]
+    OR "names to use"[Title/Abstract]
+    OR "former name"[Title/Abstract]
+    OR "former names"[Title/Abstract]
+    OR "historical name"[Title/Abstract]
+    OR "historical names"[Title/Abstract]
+    OR "legal name"[Title/Abstract]
+    OR "legal names"[Title/Abstract]
+    OR "birth name"[Title/Abstract]
+    OR "birth names"[Title/Abstract]
+    OR deadnam*[Title/Abstract]
+  )
+  AND
+  (
+    "Electronic Health Records"[MeSH Terms]
+    OR "Medical Records Systems, Computerized"[MeSH Terms]
+    OR "Health Information Exchange"[MeSH Terms]
+    OR "Health Services for Transgender Persons"[MeSH Terms]
+    OR "electronic health record"[Title/Abstract]
+    OR "electronic health records"[Title/Abstract]
+    OR "electronic medical record"[Title/Abstract]
+    OR "electronic medical records"[Title/Abstract]
+    OR EHR[Title/Abstract]
+    OR EHRs[Title/Abstract]
+    OR EMR[Title/Abstract]
+    OR EMRs[Title/Abstract]
+    OR "medical record"[Title/Abstract]
+    OR "medical records"[Title/Abstract]
+    OR "health record"[Title/Abstract]
+    OR "health records"[Title/Abstract]
+    OR "patient portal"[Title/Abstract]
+    OR "patient portals"[Title/Abstract]
+    OR "health information system"[Title/Abstract]
+    OR "health information systems"[Title/Abstract]
+    OR "clinical information system"[Title/Abstract]
+    OR "clinical information systems"[Title/Abstract]
+    OR "health information exchange"[Title/Abstract]
+    OR "health information exchanges"[Title/Abstract]
+    OR interoperab*[Title/Abstract]
+    OR registration[Title/Abstract]
+    OR "patient registration"[Title/Abstract]
+    OR "patient matching"[Title/Abstract]
+    OR "identity management"[Title/Abstract]
+    OR "clinical workflow"[Title/Abstract]
+    OR "clinical workflows"[Title/Abstract]
+    OR "healthcare workflow"[Title/Abstract]
+    OR "healthcare workflows"[Title/Abstract]
+    OR "health care workflow"[Title/Abstract]
+    OR "health care workflows"[Title/Abstract]
+    OR "intake form"[Title/Abstract]
+    OR "intake forms"[Title/Abstract]
+    OR wristband*[Title/Abstract]
+    OR healthcare[Title/Abstract]
+    OR "health care"[Title/Abstract]
+    OR clinic*[Title/Abstract]
+    OR hospital*[Title/Abstract]
+  )
+  AND 2010/01/01:2026/07/28[dp]
+  AND english[la]
+  ```
+
+- **Filters:** None in the PubMed sidebar. The publication-date and English
+  language limits are embedded in the exact query. Do not apply full-text,
+  article-type, species, sex, age, or other filters.
+- **U.S. relevance:** Do not apply a geographic search filter. Assess the
+  protocol's U.S.-relevance rule during screening because a PubMed record may
+  not expose geographic applicability reliably in searchable metadata.
+- **Result order:** Best Match, selected explicitly before recording the result
+  count and exporting.
+- **Export method:** Select **Send to**, then **Citation Manager**, then **All
+  results**, then **Create file**.
+- **Export format:** PubMed citation-manager file (`.nbib`).
+- **Export filename:** `references/S001-pubmed-2026-07-28.nbib`
+- **Result count:** Do not enter until the approved search is actually run.
+- **Search-results register:** Do not add a row until the approved search is
+  actually run.
+- **Selection after export:** Preserve search-result order. After deduplication
+  and human-approved title-and-abstract screening, select the first five
+  nonduplicate, potentially eligible records with accessible full text.
 
 ## Completed searches
 
