@@ -53,17 +53,15 @@ angle brackets only after replacing it with observed information.
 - **Follow-up searches:** `<planned searches; clearly mark as not yet run>`
 - **Strategy changes:** `<what changed, compared with which search, and why>`
 
-## Planned searches awaiting approval
+## Completed searches
 
-### Planned search `S001` — not run
+### Search `S001`
 
-- **Approval status:** Approved before execution; not yet run.
+- **Approval status:** Approved before execution.
 - **Approved by:** Tommi
 - **Approval date:** 2026-07-28
 - **Platform:** PubMed
-- **Planned execution date:** 2026-07-28. If the search is run on a later date,
-  change the upper publication-date limit and export filename, then obtain
-  approval again before running it.
+- **Execution date:** 2026-07-28
 - **Purpose:** Identify candidates for the five-source protocol and workflow
   pilot.
 - **Exact query:**
@@ -164,24 +162,37 @@ angle brackets only after replacing it with observed information.
   ```
 
 - **Filters:** None in the PubMed sidebar. The publication-date and English
-  language limits are embedded in the exact query. Do not apply full-text,
-  article-type, species, sex, age, or other filters.
+  language limits were embedded in the exact query. No full-text, article-type,
+  species, sex, age, or other filters were applied.
 - **U.S. relevance:** Do not apply a geographic search filter. Assess the
   protocol's U.S.-relevance rule during screening because a PubMed record may
   not expose geographic applicability reliably in searchable metadata.
-- **Result order:** Best Match, selected explicitly before recording the result
-  count and exporting.
-- **Export method:** Select **Send to**, then **Citation Manager**, then **All
+- **Result order:** Best Match.
+- **Observed result count:** 70
+- **Export method used:** **Send to**, then **Citation Manager**, then **All
   results**, then **Create file**.
 - **Export format:** PubMed citation-manager file (`.nbib`).
-- **Export filename:** `references/S001-pubmed-2026-07-28.nbib`
-- **Result count:** Do not enter until the approved search is actually run.
-- **Search-results register:** Do not add a row until the approved search is
-  actually run.
+- **Approved export filename:** `references/S001-pubmed-2026-07-28.nbib`
+- **Export status:** PubMed downloaded all 70 records to a browser-generated
+  `.nbib` file. Before the repository copy was created, a privacy-sanitization
+  step removed all 477 `AD` author-affiliation fields and their continuation
+  lines. It also removed three other fields containing five publisher contact
+  email addresses. The sanitized derivative retains all 70 PMID records in
+  their exported order and contains no remaining affiliation fields, email
+  addresses, phone or fax numbers near contact labels, or detected street
+  addresses.
+- **Sanitized export SHA-256:**
+  `d4f461832cdfeab65c1e719cefc2983e806c6402c3aac0e4d6b551df0f33e859`
+- **PubMed warning:** PubMed reported that these quoted phrases were not found
+  in its phrase index: `"affirmed names"`, `"name to use"`, `"names to use"`,
+  `"legal names"`, and `"birth names"`. The query was not changed.
+- **Automatic term mapping:** The submitted search box retained the approved
+  explicit field tags. PubMed displayed no separate automatic-term-mapping
+  warning.
+- **Search-results register:** Completed in
+  `data/search-results-register.csv`.
 - **Selection after export:** Preserve search-result order. After deduplication
   and human-approved title-and-abstract screening, select the first five
   nonduplicate, potentially eligible records with accessible full text.
-
-## Completed searches
-
-No searches have been completed or recorded yet.
+- **Screening status:** No title, abstract, full-text, eligibility, or evidence
+  screening was performed.
