@@ -5,7 +5,8 @@
 *Deadnames in the Database: A Scoping Review and Sociotechnical Analysis of
 Chosen-Name Failures in U.S. Healthcare Information Systems*
 
-**Protocol status:** Draft 0.1, for review before evidence collection.
+**Protocol status:** Draft 0.2, for five-source pilot review before evidence
+collection.
 
 ## Background
 
@@ -78,46 +79,63 @@ This list is intentionally broad and may be refined after pilot screening.
 
 ## Geographic scope
 
-The initial scope is the United States. Multinational sources may be included
-only when U.S.-specific evidence can be separated or when a technical standard
-directly informs U.S. practice. The decision and usable portion must be noted.
+The initial scope is the United States. A source is U.S.-relevant when it:
+
+- studies a U.S. healthcare population, organization, system, or setting;
+- contains a clearly separable U.S.-specific section or result; or
+- is a technical standard, government document, certification requirement, or
+  professional guidance adopted, required, issued, or directly used by a U.S.
+  healthcare body.
+
+International sources without a separable or documented U.S. connection are
+excluded from the formal evidence set. For multinational sources, the
+screening record and extraction must identify the usable U.S.-specific portion.
 
 ## Date range
 
-The initial publication range is **January 1, 2010, through the final search
-date**. Earlier foundational sources may be included through citation tracing
-when relevant and must be labeled as exceptions.
+The pilot publication range is **January 1, 2010, through the final search
+date**, without exceptions. Possible pre-2010 foundational sources are deferred
+until later citation tracing and protocol review.
 
 ## Source types and evidence categories
 
-Eligible source categories may include:
+Eligible broad document categories may include:
 
-- empirical research;
-- qualitative studies;
-- quantitative studies;
-- literature reviews;
-- scoping or systematic reviews;
+- journal articles;
+- review articles;
 - technical standards;
-- government publications;
+- government documents;
 - health-system implementation reports;
 - professional guidance; and
-- commentary or opinion.
+- commentary or editorials.
 
-Source type, study design, directness, methods, and limitations will be recorded.
-Commentary, guidance, and standards can establish different things than
-empirical studies and will not be treated as equally strong evidence.
+Source type is the broad document category. Research method, when applicable,
+is recorded separately as study design. Commentary, guidance, and standards can
+establish different things than empirical studies and will not be treated as
+equally strong evidence.
+
+Commentary, editorials, and opinion pieces may be retained as contextual
+sources only when they have identifiable authorship, stable provenance, a
+retrievable full text, and substantive analysis, implementation detail, or
+professional reasoning relevant to the question. They must be labeled as
+commentary or contextual evidence and must not be presented as empirical
+findings.
 
 ## Inclusion criteria
 
-A source may be included when it:
+A source must satisfy all required inclusion criteria. For formal inclusion, it
+must have an explicit, extractable connection among transgender or
+gender-diverse people; chosen, used, affirmed, preferred, former, historical,
+or legal-name handling; and a healthcare information system, setting,
+document, standard, or workflow.
 
-1. addresses transgender or gender-diverse people, or a data field or workflow
-   explicitly intended to represent their chosen name;
-2. concerns a U.S. healthcare system, setting, workflow, standard, or exchange;
-3. describes a chosen-name requirement, implementation, failure, consequence,
-   safeguard, or closely related name-data behavior;
-4. falls within the date range or qualifies as a documented foundational
-   exception;
+A source is included only when it:
+
+1. meets that three-part population, name-handling, and healthcare connection;
+2. meets the U.S.-relevance rule above;
+3. describes an extractable name-handling requirement, implementation, failure,
+   consequence, safeguard, or related behavior;
+4. falls within the pilot date range;
 5. provides enough accessible information to classify and extract responsibly;
    and
 6. is available in English for this initial review.
@@ -126,14 +144,16 @@ Final criteria may be narrowed after the pilot and must then be documented.
 
 ## Exclusion criteria
 
-A source may be excluded when it:
+A source is excluded from the formal evidence set when it:
 
-- concerns names or identity outside healthcare with no transferable,
-  explicitly justified relevance;
+- concerns names or identity outside healthcare; potentially useful
+  non-healthcare material may be retained separately as background;
+- discusses general identity data, demographic data, or patient matching
+  without explicit chosen-name or former-name content;
 - discusses only pronouns or gender markers without chosen-name information;
 - provides no separable U.S. evidence or U.S.-relevant standard;
 - is a duplicate or superseded version, unless version history matters;
-- falls outside the date range without a foundational justification;
+- falls outside the pilot date range;
 - cannot be assessed from an accessible full text or sufficiently detailed
   public record;
 - consists of an unverified anecdote, unsupported accusation, promotional
@@ -143,6 +163,11 @@ A source may be excluded when it:
 
 Exclusion does not mean a source is false or unimportant; it means the source
 does not meet this review's stated scope.
+
+An abstract-only record may remain a candidate during the pilot, but it cannot
+receive final inclusion. Record its screening decision as `uncertain`, record
+its full-text status as `abstract_only`, and state what information is still
+needed. Full-text availability is an access status, not an inclusion decision.
 
 ## Search strategy
 
@@ -159,37 +184,61 @@ Search concepts may combine terms for:
 
 Each search will be recorded verbatim in [SEARCH_LOG.md](SEARCH_LOG.md) and
 `data/search-results-register.csv`, including platform, date, query, filters,
-result count, and export details. Searches will not be reported from memory.
+result order, result count, and export details. Searches will not be reported
+from memory.
 Pilot searches may change terminology and database selection. Such changes will
 be logged rather than silently applied.
 
 ## Screening process
 
-1. Import search results and assign stable source IDs.
-2. identify and record duplicates without erasing the audit trail.
+1. Import search results and assign each retrieved record a stable record ID
+   such as `REC0001`.
+2. Identify and record duplicates without erasing the audit trail, then assign
+   each unique source a stable source ID such as `SRC0001`.
 3. Screen titles and abstracts against the criteria.
-4. Mark each record include, exclude, or uncertain, with a reason.
-5. Retrieve and screen accessible full texts for retained records.
-6. Record a full-text decision and exclusion reason when applicable.
-7. Flag uncertain or difficult cases for another review when possible.
+4. Keep AI recommendations separate from human decisions. An AI recommendation
+   records the applicable criterion, reason, information still needed, and
+   confidence.
+5. Tommi records or approves the human title-and-abstract decision.
+6. Record full-text access status separately from screening decisions.
+7. Retrieve and screen accessible full texts for retained records.
+8. Tommi records or approves the human full-text decision and reason.
+9. Flag uncertain or difficult cases for another review when possible.
 
 As a single-researcher project, initial screening may be performed by one
 reviewer. A pilot sample should be checked with an advisor or qualified second
 reviewer if one becomes available. Changes to decisions must remain visible in
-the log.
+the log. AI recommendations are provisional and do not become official
+inclusion or exclusion decisions until Tommi approves them.
+
+### Five-source pilot sample
+
+The pilot consists of five full-text candidate sources. Select them in
+search-result order from records that receive a human-approved `include`
+title-and-abstract decision, appear potentially eligible, have accessible full
+text, and are not duplicates. The five sources do not all have to receive final
+inclusion after full-text screening. Do not select sources based on whether
+they support the working thesis.
 
 ## Evidence-extraction process
 
-For each included source:
+Each evidence-table row represents one source-claim pair. Use a stable
+extraction ID such as `EXT0001` and claim ID such as `CLM0001`.
+
+For each included source and claim:
 
 1. identify its source type, design, population, setting, and system;
 2. record what the source directly reports, with page or section locations;
 3. separate author conclusions from the researcher's inferences;
-4. classify the failure stage, documented consequence, proposed cause, and
-   recommended solution;
-5. assess evidence strength in relation to the claim being made;
-6. note limitations, uncertainty, and claims the source cannot support; and
-7. enter comparable fields in `data/evidence-table.csv`.
+4. record unknowns and claims the source cannot support;
+5. distinguish causes proposed by the source from causes proposed by the
+   researcher;
+6. classify the failure stage, documented consequence, and recommended
+   solution;
+7. assess evidence strength in relation to the claim being made and give a
+   short rationale;
+8. note limitations and uncertainty; and
+9. enter comparable fields in `data/evidence-table.csv`.
 
 Extraction should use the source-review and evidence-note templates. Brief
 quotations must be exact, necessary, and located by page or section.
@@ -199,6 +248,11 @@ quotations must be exact, necessary, and located by page or section.
 These categories are starting hypotheses, not final findings. A source may fit
 more than one category, and the categories may be merged, split, renamed, or
 rejected after pilot extraction.
+
+Ordinarily code the most immediate documented failure stage. Use multiple
+stages only when the source documents genuinely distinct failures, not merely
+possible overlap. A standard or guidance document that describes a requirement
+but no failure may use `not_applicable`.
 
 1. **Capture failures:** a chosen name cannot be entered, is entered in the
    wrong field, or is not collected when appropriate.
@@ -258,6 +312,7 @@ claims require appropriate expert review. See [docs/LIMITATIONS.md](docs/LIMITAT
 | Version | Date | Change | Reason |
 | --- | --- | --- | --- |
 | 0.1 | 2026-07-28 | Created the starting protocol. | Establish a reviewable plan before evidence collection. |
+| 0.2 | 2026-07-28 | Clarified formal eligibility, healthcare and U.S. boundaries, abstract-only handling, pilot sampling, record and source IDs, human approval, and claim-level extraction. | Resolve pre-pilot ambiguities before any search or screening begins. |
 
 Future entries should state whether a change occurred before or after searches
 or screening and what effect it may have on the review.

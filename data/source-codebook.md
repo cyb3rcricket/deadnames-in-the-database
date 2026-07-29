@@ -2,9 +2,9 @@
 
 This codebook defines every column in the repository's CSV files. The CSVs
 currently contain headers only. Use UTF-8 text, ISO dates (`YYYY-MM-DD`), and
-stable IDs. In free-text cells, write `not reported`, `not applicable`, or `not
-yet assessed` instead of guessing. CSV software must quote cells that contain a
-comma, quotation mark, or line break.
+stable IDs. Use the controlled missing-value tokens below instead of guessing.
+CSV software must quote cells that contain a comma, quotation mark, or line
+break.
 
 Recommended values are starting controls, not findings. If a controlled value
 changes, update this codebook and explain material method changes in the
@@ -14,7 +14,14 @@ protocol revision history.
 
 ### Stable identifiers
 
-- **Source IDs:** use sequential IDs such as `SRC0001`. Do not recycle an ID.
+- **Record IDs:** use sequential IDs such as `REC0001` for individual retrieved
+  records. Do not recycle an ID.
+- **Source IDs:** use sequential IDs such as `SRC0001` for unique sources after
+  duplicate review. Do not recycle an ID.
+- **Extraction IDs:** use sequential IDs such as `EXT0001` for evidence-table
+  rows. Do not recycle an ID.
+- **Claim IDs:** use sequential IDs such as `CLM0001` for distinct claims. Do
+  not recycle an ID.
 - **Search IDs:** use sequential IDs such as `S001`. A rerun gets a new ID.
 
 ### Decision values
@@ -29,52 +36,75 @@ protocol revision history.
 - `not_reported`: the assessed source does not state it.
 - `not_applicable`: the field does not apply.
 - `not_yet_assessed`: the researcher has not evaluated it yet.
+- `unknown`: the information cannot currently be determined from the available
+  material.
 
 Do not use a blank to imply zero, no consequence, or no evidence.
 
 ## `evidence-table.csv`
 
-One row represents one included source or, if needed later, one clearly
-identified report from a linked study. Document that choice consistently.
+One row represents one source-claim pair from a human-approved included source.
+Use another row when the same source supports a distinct claim that requires a
+different evidence location, interpretation, or strength assessment.
 
 | Column | Meaning | Allowed or recommended values |
 | --- | --- | --- |
+| `extraction_id` | Stable identifier for this source-claim extraction row. | `EXT0001` format. |
 | `source_id` | Stable identifier linking all records for a source. | `SRC0001` format. |
+| `claim_id` | Stable identifier for the distinct claim being assessed. | `CLM0001` format. |
+| `claim_topic` | Short neutral label for the claim being assessed. | Free text; describe the claim rather than its presumed truth. |
 | `citation` | Verified full citation in the project's chosen style. | Free text; verify against the original record. |
 | `publication_year` | Year the version being reviewed was published. | Four digits; note online/print differences in notes. |
-| `source_type` | Broad evidence category. | `empirical_research`, `qualitative_study`, `quantitative_study`, `literature_review`, `scoping_review`, `systematic_review`, `technical_standard`, `government_publication`, `health_system_implementation_report`, `professional_guidance`, `commentary_opinion`, `other`. Select the most useful primary category and clarify overlaps in notes. |
-| `study_design` | Specific method used by a study or document. | Examples: `interview`, `focus_group`, `survey`, `observational`, `mixed_methods`, `case_study`, `document_analysis`, `not_applicable`, `not_reported`; do not infer a design without support. |
+| `source_type` | Broad document category, separate from research method. | `journal_article`, `review_article`, `technical_standard`, `government_document`, `implementation_report`, `professional_guidance`, `commentary_editorial`, `other`. |
+| `study_design` | Research method used by the source, when applicable. | `qualitative_interview`, `focus_group`, `survey`, `observational`, `mixed_methods`, `case_study`, `document_analysis`, `systematic_review`, `scoping_review`, `narrative_review`, `not_applicable`, `not_reported`; do not infer a design without support. Standards, government documents, guidance, and commentary may use `not_applicable`. |
 | `population` | People, records, organizations, or systems studied. | Concise free text, including sample scope when reported. |
 | `healthcare_setting` | Context in which the evidence applies. | Examples: `primary_care`, `hospital`, `emergency`, `specialty_care`, `laboratory`, `pharmacy`, `payer`, `multi_setting`, `not_reported`. |
 | `system_involved` | Product type, component, interface, or workflow examined. | Examples: `registration`, `EHR`, `patient_portal`, `laboratory`, `imaging`, `pharmacy`, `billing_claims`, `referral`, `patient_matching`, `health_information_exchange`, `multiple`, `not_reported`. Name a product only when the source does. |
-| `failure_stage` | Provisional point of failure. | One or more of `capture`, `storage`, `display`, `exchange`, `downstream_document`, `access_control`, `correction_synchronization`, `governance`, `unclear`, separated with semicolons. |
-| `what_happened` | Neutral summary of the event, condition, or requirement described. | Free text; avoid causal language unless supported. |
+| `failure_stage` | Most immediate documented point of failure. | One or more of `capture`, `storage`, `display`, `exchange`, `downstream_document`, `access_control`, `correction_synchronization`, `governance`, `unclear`, `not_applicable`, separated with semicolons. Use multiple stages only for genuinely distinct documented failures. A requirement without a documented failure may use `not_applicable`. |
 | `direct_evidence` | What the source directly reports and how it knows. | Concise free text that distinguishes data from author interpretation. |
-| `reported_consequence` | Consequence directly documented by the source. | Free text; use `none_reported` rather than converting a proposed risk into a reported outcome. |
-| `proposed_cause` | Cause stated or hypothesized by the source or researcher. | Free text prefixed where useful with `source:` or `researcher_inference:`. |
+| `author_conclusion` | What the source's authors conclude the evidence means. | Free text; do not present it as a directly measured result. |
+| `researcher_inference` | Tommi's or an AI assistant's interpretation not stated by the source. | Free text; keep provisional and explain reasoning in notes when needed. |
+| `unknowns` | Information the source does not provide or that could not be verified. | Free text or a controlled missing-value token. |
+| `claims_not_supported` | Conclusions that would go beyond the source's design, sample, setting, methods, or scope. | Free text. |
+| `reported_consequence` | Consequence directly documented by the source. | Free text; use `not_reported` rather than converting a proposed risk into a reported outcome. |
+| `source_proposed_cause` | Cause stated or hypothesized by the source. | Free text; do not strengthen the source's wording. |
+| `researcher_proposed_cause` | Cause proposed by the researcher or AI rather than the source. | Free text; label as inference and keep provisional. |
 | `recommended_solution` | Safeguard or change proposed by the source. | Free text; do not imply tested effectiveness when not evaluated. |
-| `evidence_strength` | Fit and strength of evidence for the extracted claim. | `high`, `moderate`, `low`, or `unclear`, followed by a short rationale; this is claim-specific, not a prestige ranking. |
+| `evidence_strength` | Fit and strength of evidence for this extracted claim. | `high`, `moderate`, `low`, or `unclear`; this is claim-specific, not a prestige ranking. |
+| `evidence_strength_rationale` | Short explanation for the evidence-strength rating. | Required free text for every rating. |
 | `page_or_section` | Location supporting the extraction. | Page, section, paragraph, table, figure, or standard clause. |
-| `inclusion_status` | Current review disposition. | `include`, `uncertain`, or `exclude`; excluded records ordinarily remain in the screening log rather than the evidence table. |
+| `human_verification_status` | Whether Tommi has checked this extraction against the original source. | `not_yet_assessed`, `pending`, or `verified`. AI-prepared extractions remain `not_yet_assessed` or `pending` until Tommi verifies them. |
 | `researcher_notes` | Audit notes, applicability limits, conflicts, or follow-up. | Free text; label inference and uncertainty. |
 
 ## `screening-log.csv`
 
-One row represents one retrieved record before deduplication. Duplicate records
-may point to the retained source ID in `notes`.
+One row represents one retrieved record before deduplication. Every record gets
+its own record ID. After duplicate review, records referring to the same unique
+source share the retained source ID, and duplicate records point to the
+retained record ID.
 
 | Column | Meaning | Allowed or recommended values |
 | --- | --- | --- |
-| `source_id` | Stable identifier for the record or retained source. | `SRC0001` format. |
+| `record_id` | Stable identifier for the individual retrieved record. | `REC0001` format. |
+| `source_id` | Stable identifier for the unique source after duplicate review. | `SRC0001` format; use `not_yet_assessed` until duplicate review is complete. |
 | `title` | Title exactly enough to identify the record. | Verified text from the search export or source. |
 | `database` | Database or website where the record was found. | Platform name; list additional origins in notes if merged. |
 | `duplicate_status` | Whether the record duplicates another. | `unique`, `possible_duplicate`, `duplicate`, `not_checked`. |
-| `title_abstract_decision` | First-stage screening result. | `include`, `exclude`, `uncertain`, `not_screened`. |
-| `full_text_decision` | Full-text screening result. | `include`, `exclude`, `uncertain`, `not_reviewed`, `full_text_unavailable`. |
-| `exclusion_reason` | Primary protocol-based reason for exclusion. | Recommended values: `wrong_population`, `wrong_setting`, `wrong_geography`, `wrong_topic`, `wrong_source_type`, `outside_date_range`, `no_chosen_name_content`, `insufficient_information`, `duplicate`, `full_text_unavailable`, `other`; explain `other` in notes. |
-| `reviewer` | Person who made the recorded decision. | Consistent public reviewer name or initials. |
-| `review_date` | Date of the latest recorded decision. | `YYYY-MM-DD`. Preserve earlier decisions in notes or version history. |
-| `notes` | Reasoning, uncertainty, duplicate link, or need for another reviewer. | Concise free text. |
+| `duplicate_of_record_id` | Record ID retained when this row is a duplicate. | `REC0001`, or `not_applicable` when the row is not a duplicate. |
+| `full_text_status` | Access or retrieval condition, separate from eligibility. | `not_checked`, `available`, `abstract_only`, `unavailable`, `retrieval_pending`. |
+| `ai_title_abstract_recommendation` | Provisional AI screening recommendation. | `include`, `exclude`, `uncertain`, or `not_screened`. |
+| `ai_recommendation_reason` | Brief explanation for the AI recommendation. | Free text; preserve contrary and uncertain evidence. |
+| `ai_recommendation_criterion` | Protocol criterion applied to the AI recommendation. | Criterion number or concise criterion label. |
+| `ai_information_needed` | Information still needed to resolve an AI recommendation. | Free text or `not_applicable`. |
+| `ai_recommendation_confidence` | Confidence in the AI recommendation, with uncertainty kept visible. | `high`, `moderate`, `low`, `unclear`, or `not_yet_assessed`. |
+| `human_title_abstract_decision` | Tommi's title-and-abstract screening decision. | `include`, `exclude`, `uncertain`, or `not_screened`. |
+| `human_title_abstract_reason` | Tommi's reason for the first-stage decision. | Free text or `not_yet_assessed`. |
+| `human_full_text_decision` | Tommi's full-text screening decision. | `include`, `exclude`, `uncertain`, or `not_reviewed`. Abstract-only records remain `uncertain` during the pilot. |
+| `human_full_text_reason` | Tommi's reason for the full-text decision. | Free text or `not_yet_assessed`. |
+| `human_approved_by` | Person who made or approved the human decisions. | Consistent public name or initials; `not_yet_assessed` until approval. |
+| `human_approval_date` | Date of the latest human approval. | `YYYY-MM-DD` or `not_yet_assessed`. Preserve earlier decisions in notes or version history. |
+| `another_review_needed` | Whether an additional reviewer should check the decision. | `yes`, `no`, or `not_yet_assessed`. Explain `yes` in notes. |
+| `notes` | Audit notes, uncertainty, changes, and follow-up. | Concise free text. |
 
 ## `search-results-register.csv`
 
@@ -88,6 +118,8 @@ file until run.
 | `search_date` | Calendar date the search was run. | `YYYY-MM-DD`. |
 | `exact_query` | Query copied exactly from the platform. | Quoted CSV text when it contains commas or quotation marks. |
 | `filters` | Limits applied during the search. | Exact filters; use `none` if none. |
+| `result_order` | Sort or result order used when the search was recorded and exported. | Exact recognizable platform label, or `not_reported_by_platform`. |
 | `result_count` | Results displayed by the platform at that time. | Nonnegative integer or `not_reported_by_platform`; never estimate. |
-| `export_filename` | Filename of the saved export and, when useful, its format. | A safe relative filename; use `no_export` with explanation in notes. |
+| `export_format` | Format of the saved search export. | Exact recognizable format, or `no_export` with explanation in notes. |
+| `export_filename` | Filename of the saved export. | A safe relative filename; use `no_export` with explanation in notes. |
 | `notes` | Errors, platform behavior, strategy changes, and follow-up context. | Free text; link related search IDs. |

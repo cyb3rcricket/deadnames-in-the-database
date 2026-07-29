@@ -36,40 +36,49 @@ evidence set. Pilot testing may reveal needed changes; record them openly.
 ## 3. Search
 
 Test a small search first. When a search is run, copy its exact query, date,
-filters, result count, and export details immediately. Never invent or
-reconstruct a completed search.
+filters, result order, result count, and export details immediately. Never
+invent or reconstruct a completed search.
 
 **Output:** entries in `SEARCH_LOG.md` and the search-results register.
 
 ## 4. Duplicate removal
 
-The same source may appear in several databases. Give each record a stable ID,
-mark duplicates, and preserve enough information to see what happened. Do not
+The same source may appear in several databases. Give each retrieved record a
+stable record ID such as `REC0001`. After duplicate review, give each unique
+source a stable source ID such as `SRC0001`. Link duplicate records to the
+retained record and preserve enough information to see what happened. Do not
 quietly delete the audit trail.
 
 **Output:** duplicate status in the screening log.
 
 ## 5. Title and abstract screening
 
-Compare each title and abstract with the protocol criteria. Mark it include,
-exclude, or uncertain. Record a brief reason and flag hard decisions for
-another review when possible.
+Compare each title and abstract with the protocol criteria. Keep an AI
+recommendation separate from Tommi's human decision. An AI recommendation must
+identify the applicable criterion, reason, information still needed, and
+confidence. Tommi must approve a decision before it is official. Flag hard
+decisions for another review when possible.
 
 **Output:** first-stage decisions in the screening log.
 
 ## 6. Full-text screening
 
-Read accessible full texts for the records retained. Apply the same criteria
-and give a specific reason for each exclusion. A full-text exclusion is a scope
-decision, not a statement that a source is untrue or unimportant.
+Record full-text access status separately from the screening decision. Read
+accessible full texts for the records retained, apply the same criteria, and
+give a specific reason for each exclusion. An abstract-only record remains
+`uncertain` during the pilot and cannot receive final inclusion. A full-text
+exclusion is a scope decision, not a statement that a source is untrue or
+unimportant.
 
 **Output:** final screening decisions and exclusion reasons.
 
 ## 7. Evidence extraction
 
-Use the templates and evidence table to record comparable information. Include
-page or section locations. Keep direct reporting, author conclusions, and
-researcher inference separate.
+Use the templates and evidence table to record comparable information. Each
+evidence-table row represents one source-claim pair with its own extraction and
+claim IDs. Include page or section locations. Keep direct reporting, author
+conclusions, researcher inference, unknowns, and unsupported claims separate.
+Every evidence-strength rating requires a short rationale.
 
 **Output:** source reviews, evidence notes, and populated evidence-table rows.
 
@@ -109,6 +118,11 @@ version rather than erasing history.
 
 ## A manageable first pilot
 
-Before a full review, test the protocol with one PubMed search and five sources.
-Use the templates, look for confusing fields, and revise the process. A small
-pilot is a quality check, not the final evidence base.
+Before a full review, test the protocol with one PubMed search and five
+full-text candidate sources. Select them in search-result order from records
+that receive a human-approved `include` title-and-abstract decision, appear
+potentially eligible, have accessible full text, and are not duplicates. They
+do not all have to receive final inclusion after full-text screening. Use the
+templates, look for confusing fields, and revise the process. A small pilot is
+a quality check, not the final evidence base, and sources must not be selected
+because they support the working thesis.

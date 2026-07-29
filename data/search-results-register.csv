@@ -1,1 +1,1 @@
-search_id,database,search_date,exact_query,filters,result_count,export_filename,notes
+search_id,database,search_date,exact_query,filters,result_order,result_count,export_format,export_filename,notes

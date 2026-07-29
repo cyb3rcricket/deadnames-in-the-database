@@ -16,16 +16,17 @@ For every search:
 3. Use the calendar date on which the search was run.
 4. Copy the exact query, including punctuation, field tags, and operators.
 5. Record every filter or limit separately.
-6. Record the number of results displayed at that time.
-7. State the export format and filename, or explain why there was no export.
-8. Note errors, unusual platform behavior, deduplication implications, and
+6. Record the result order or sort used.
+7. Record the number of results displayed at that time.
+8. State the export format and filename, or explain why there was no export.
+9. Note errors, unusual platform behavior, deduplication implications, and
    potentially useful terminology.
-9. List follow-up searches without presenting them as completed.
-10. Explain changes from the previous strategy and why they were made.
+10. List follow-up searches without presenting them as completed.
+11. Explain changes from the previous strategy and why they were made.
 
 If a search is rerun, create a new entry and link it to the earlier search ID.
-Website searches that do not expose a stable result count should say `not
-reported by platform`, not estimate a number.
+Website searches that do not expose a stable result count should say
+`not_reported_by_platform`, not estimate a number.
 
 ## Reusable search entry
 
@@ -43,6 +44,7 @@ angle brackets only after replacing it with observed information.
   ```
 
 - **Filters or limits:** `<all filters, or "none">`
+- **Result order or sort:** `<platform label, or not_reported_by_platform>`
 - **Number of results:** `<observed count>`
 - **Export format and filename:** `<format and local filename, or reason none>`
 - **Notes:** `<coverage, errors, terminology, or other observations>`

@@ -13,7 +13,7 @@ claim. Keep contrary and limiting evidence visible.
 - **Contrary or limiting evidence:**
 - **Source citations:** <!-- Use verified source IDs and full citations. -->
 - **Evidence-type differences:**
-- **Confidence level:** <!-- High, moderate, low, or unclear, with reason. -->
+- **Confidence level:** <!-- high, moderate, low, or unclear, with reason. -->
 - **Unanswered questions:**
 - **Claims to avoid:**
 
