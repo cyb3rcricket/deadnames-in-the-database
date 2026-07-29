@@ -19,7 +19,8 @@ Paste the exact query here, including punctuation, field tags, and operators.
 ## Limits and output
 
 - **Filters or limits:** <!-- Write "none" if none. -->
-- **Result count:** <!-- Observed count, or "not reported by platform". -->
+- **Result order or sort:** <!-- Copy the platform label, or not_reported_by_platform. -->
+- **Result count:** <!-- Observed count, or not_reported_by_platform. -->
 - **Export format:**
 - **Export filename:**
 - **Coverage or date shown by platform:**

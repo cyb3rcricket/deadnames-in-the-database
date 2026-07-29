@@ -5,7 +5,9 @@ though a source reported it directly. Use precise page or section locations.
 
 ## Source
 
+- **Extraction ID:** <!-- EXT0001 format. -->
 - **Source ID:**
+- **Claim ID:** <!-- CLM0001 format. -->
 - **Short citation:**
 - **Topic or claim being assessed:**
 
@@ -33,7 +35,12 @@ reasoning and keep it visibly separate from the source's own claims.
 
 - **Researcher inference:**
 - **Reasoning:**
-- **Confidence:** <!-- High, moderate, low, or unclear, with explanation. -->
+
+## Evidence-strength assessment
+
+- **Rating:** <!-- high, moderate, low, or unclear. -->
+- **Rationale:** <!-- Required for every rating. -->
+- **Human verification status:** <!-- not_yet_assessed, pending, or verified. -->
 
 ## What remains unknown
 

@@ -7,11 +7,16 @@ table, figure, or other usable location. Do not paste long copyrighted passages.
 
 ## Identification
 
-- **Source ID:**
+- **Extraction ID:** <!-- EXT0001 format. -->
+- **Source ID:** <!-- SRC0001 format. -->
+- **Claim ID:** <!-- CLM0001 format. -->
+- **Claim topic:**
 - **Full citation:**
 - **DOI or stable link:**
 - **Source type:** <!-- Use a codebook category. -->
-- **Evidence strength:** <!-- Explain strength for the particular claim. -->
+- **Evidence strength:** <!-- high, moderate, low, or unclear. -->
+- **Evidence-strength rationale:** <!-- Required for every rating. -->
+- **Human verification status:** <!-- not_yet_assessed, pending, or verified. -->
 
 ## Study or source details
 
@@ -24,11 +29,22 @@ table, figure, or other usable location. Do not paste long copyrighted passages.
 ## Evidence
 
 - **Main findings directly reported:**
+- **Author conclusion:**
+- **Researcher inference:**
 - **Chosen-name issue:**
 - **Provisional failure category or categories:**
 - **Reported consequence:**
-- **Proposed solution:**
+- **Cause proposed by the source:**
+- **Cause proposed by the researcher:**
+- **Recommended solution:**
 - **Relevant page or section:**
+
+## Unknowns and limits
+
+- **Unknown or missing information:**
+- **Question that would resolve it:**
+- **Claims the source cannot support:**
+- **Why those claims are not supported:**
 
 ## Important quotations
 
@@ -42,5 +58,4 @@ table, figure, or other usable location. Do not paste long copyrighted passages.
 - **Limitations stated by the source:**
 - **Additional limitations or applicability concerns:**
 - **How the source may be used:**
-- **Claims the source cannot support:**
 - **Researcher notes:**
