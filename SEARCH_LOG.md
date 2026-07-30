@@ -194,5 +194,33 @@ angle brackets only after replacing it with observed information.
 - **Selection after export:** Preserve search-result order. After deduplication
   and human-approved title-and-abstract screening, select the first five
   nonduplicate, potentially eligible records with accessible full text.
-- **Screening status:** No title, abstract, full-text, eligibility, or evidence
-  screening was performed.
+- **Screening status at execution:** No title, abstract, full-text, eligibility,
+  or evidence screening was performed when S001 was executed and exported.
+  Later screening and full-text availability checks are recorded in
+  `data/screening-log.csv`.
+
+#### Five-source pilot candidate selection — 2026-07-29
+
+Following the five-source pilot sampling rule in `PROTOCOL.md`, candidates were
+selected mechanically in original S001 PubMed Best Match order. Each was a
+unique source, had Tommi's human-approved title-and-abstract decision of
+`include`, appeared potentially eligible, and had complete lawful full text
+available:
+
+1. `REC0001` / `SRC0001`
+2. `REC0002` / `SRC0002`
+3. `REC0005` / `SRC0005`
+4. `REC0007` / `SRC0007`
+5. `REC0009` / `SRC0009`
+
+These are full-text screening candidates, not finally included review sources.
+Selection was mechanical and was not based on whether a source supports the
+working thesis.
+
+`REC0006` / `SRC0006` and `REC0008` / `SRC0008` were bypassed only because
+their `full_text_status` was `abstract_only` and complete lawful full text was
+not confirmed. Both remain retained human-approved title-and-abstract
+candidates; neither was excluded.
+
+No full-text screening or evidence extraction had occurred at the time of
+selection.
