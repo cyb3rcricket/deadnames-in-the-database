@@ -1,10 +1,10 @@
 # Data Source Codebook
 
-This codebook defines every column in the repository's CSV files. The CSVs
-currently contain headers only. Use UTF-8 text, ISO dates (`YYYY-MM-DD`), and
-stable IDs. Use the controlled missing-value tokens below instead of guessing.
-CSV software must quote cells that contain a comma, quotation mark, or line
-break.
+This codebook defines every column in the repository's CSV files. Use UTF-8
+text, ISO dates (`YYYY-MM-DD`), and stable IDs. Use the controlled missing-value
+tokens below instead of guessing. CSV software must quote cells that contain a
+comma, quotation mark, or line break. Some tables contain records while a table
+that has not reached its workflow stage may remain header-only.
 
 Recommended values are starting controls, not findings. If a controlled value
 changes, update this codebook and explain material method changes in the
@@ -56,6 +56,7 @@ different evidence location, interpretation, or strength assessment.
 | `citation` | Verified full citation in the project's chosen style. | Free text; verify against the original record. |
 | `publication_year` | Year the version being reviewed was published. | Four digits; note online/print differences in notes. |
 | `source_type` | Broad document category, separate from research method. | `journal_article`, `review_article`, `technical_standard`, `government_document`, `implementation_report`, `professional_guidance`, `commentary_editorial`, `other`. |
+| `evidence_basis` | The basis on which this source supports this specific claim. | `participant_report`, `empirical_observation`, `professional_recommendation`, `professional_consensus`, `technical_requirement`, `regulatory_requirement`, `documented_implementation`, `review_synthesis`, or `commentary_reasoning`. Use separate extraction rows when materially different claims rely on different evidence bases. |
 | `study_design` | Research method used by the source, when applicable. | `qualitative_interview`, `focus_group`, `survey`, `observational`, `mixed_methods`, `case_study`, `document_analysis`, `systematic_review`, `scoping_review`, `narrative_review`, `not_applicable`, `not_reported`; do not infer a design without support. Standards, government documents, guidance, and commentary may use `not_applicable`. |
 | `population` | People, records, organizations, or systems studied. | Concise free text, including sample scope when reported. |
 | `healthcare_setting` | Context in which the evidence applies. | Examples: `primary_care`, `hospital`, `emergency`, `specialty_care`, `laboratory`, `pharmacy`, `payer`, `multi_setting`, `not_reported`. |
@@ -99,11 +100,22 @@ retained record ID.
 | `ai_recommendation_confidence` | Confidence in the AI recommendation, with uncertainty kept visible. | `high`, `moderate`, `low`, `unclear`, or `not_yet_assessed`. |
 | `human_title_abstract_decision` | Tommi's title-and-abstract screening decision. | `include`, `exclude`, `uncertain`, or `not_screened`. |
 | `human_title_abstract_reason` | Tommi's reason for the first-stage decision. | Free text or `not_yet_assessed`. |
+| `human_title_abstract_approved_by` | Person who made or approved the human title-and-abstract decision. | Consistent public name or initials; `not_yet_assessed` until approval. |
+| `human_title_abstract_approval_date` | Date the human title-and-abstract decision was approved. | `YYYY-MM-DD` or `not_yet_assessed`. |
+| `title_abstract_additional_review_needed` | Whether another reviewer should check the title-and-abstract decision. | `yes`, `no`, or `not_yet_assessed`. |
+| `title_abstract_additional_review_reason` | Approved stage-specific reason an additional title-and-abstract review is needed. | Concise free text; `not_applicable` when the value above is `no`; `not_yet_assessed` when no exact reason has been approved. Do not infer it from general notes. |
+| `ai_full_text_recommendation` | Provisional AI full-text screening recommendation. | `include`, `exclude`, `uncertain`, or `not_yet_assessed`. |
+| `ai_full_text_reason` | Brief explanation for the provisional AI full-text recommendation. | Free text or `not_yet_assessed`; preserve contrary and uncertain evidence. |
+| `ai_full_text_criterion` | Protocol criterion applied to the provisional AI full-text recommendation. | Criterion number, concise criterion label, or `not_yet_assessed`. |
+| `ai_full_text_information_needed` | Information still needed to resolve a provisional AI full-text recommendation. | Free text, `not_applicable`, or `not_yet_assessed`. |
+| `ai_full_text_confidence` | Confidence in the provisional AI full-text recommendation. | `high`, `moderate`, `low`, `unclear`, or `not_yet_assessed`. |
 | `human_full_text_decision` | Tommi's full-text screening decision. | `include`, `exclude`, `uncertain`, or `not_reviewed`. Abstract-only records remain `uncertain` during the pilot. |
 | `human_full_text_reason` | Tommi's reason for the full-text decision. | Free text or `not_yet_assessed`. |
-| `human_approved_by` | Person who made or approved the human decisions. | Consistent public name or initials; `not_yet_assessed` until approval. |
-| `human_approval_date` | Date of the latest human approval. | `YYYY-MM-DD` or `not_yet_assessed`. Preserve earlier decisions in notes or version history. |
-| `another_review_needed` | Whether an additional reviewer should check the decision. | `yes`, `no`, or `not_yet_assessed`. Explain `yes` in notes. |
+| `human_full_text_approved_by` | Person who made or approved the human full-text decision. | Consistent public name or initials; `not_yet_assessed` until approval. |
+| `human_full_text_approval_date` | Date the human full-text decision was approved. | `YYYY-MM-DD` or `not_yet_assessed`. |
+| `full_text_additional_review_needed` | Whether another reviewer should check the human full-text decision. | `yes`, `no`, or `not_yet_assessed`. |
+| `full_text_additional_review_reason` | Approved stage-specific reason an additional full-text review is needed. | Concise free text; `not_applicable` when the value above is `no`; `not_yet_assessed` when no exact reason has been approved. Do not infer it from general notes. |
+| `contextual_retention_status` | Whether a source outside the formal evidence set is retained for a defined non-evidentiary role. | `not_yet_assessed`, `not_applicable`, `contextual_only`, `citation_tracing_only`, or `contextual_and_citation_tracing`. This status does not override the human full-text decision or authorize evidence extraction. |
 | `notes` | Audit notes, uncertainty, changes, and follow-up. | Concise free text. |
 
 ## `search-results-register.csv`

@@ -224,3 +224,18 @@ candidates; neither was excluded.
 
 No full-text screening or evidence extraction had occurred at the time of
 selection.
+
+#### Post-pilot methods clarification — 2026-07-31
+
+The completed five-source full-text screening pilot informed the Draft 0.3
+protocol clarifications and the related screening-log, evidence-table,
+codebook, template, and workflow changes. Search S001 was not rerun, altered,
+or reinterpreted, and its query, filters, result order, result count, export,
+and execution history remain unchanged. The five pilot screening decisions
+were not changed.
+
+The Draft 0.3 changes are prospective controls for evidence extraction and for
+screening the remaining S001 records. They clarify the minimum name-handling
+threshold, require source-bounded U.S. relevance and name-specific attribution,
+define secondary-source and evidence-type limits, and improve stage-specific
+screening audit fields.

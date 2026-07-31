@@ -23,15 +23,32 @@ before it becomes official. Preserve earlier decisions if a decision changes.
 - **Information still needed:**
 - **Confidence:** <!-- high, moderate, low, unclear, or not_yet_assessed. -->
 
-## Human decisions
+## Human title-and-abstract decision
 
 - **Title-and-abstract decision:** <!-- include, exclude, uncertain, or not_screened. -->
 - **Title-and-abstract reason:**
+- **Approved by:**
+- **Approval date:** <!-- YYYY-MM-DD or not_yet_assessed. -->
+- **Additional review needed?:** <!-- yes, no, or not_yet_assessed. -->
+- **Additional-review reason:** <!-- not_applicable when no; use not_yet_assessed rather than inferring an unapproved reason. -->
+
+## AI full-text recommendation
+
+- **Recommendation:** <!-- include, exclude, uncertain, or not_yet_assessed. -->
+- **Reason:**
+- **Applicable protocol criterion:**
+- **Information still needed:**
+- **Confidence:** <!-- high, moderate, low, unclear, or not_yet_assessed. -->
+
+## Human full-text decision
+
 - **Full-text decision:** <!-- include, exclude, uncertain, or not_reviewed. -->
 - **Full-text reason:**
 - **Approved by:**
 - **Approval date:** <!-- YYYY-MM-DD or not_yet_assessed. -->
-- **Another review needed?:** <!-- yes, no, or not_yet_assessed; explain yes below. -->
+- **Additional review needed?:** <!-- yes, no, or not_yet_assessed. -->
+- **Additional-review reason:** <!-- not_applicable when no; use not_yet_assessed rather than inferring an unapproved reason. -->
+- **Contextual-retention status:** <!-- not_yet_assessed, not_applicable, contextual_only, citation_tracing_only, or contextual_and_citation_tracing. -->
 
 ## Audit notes
 

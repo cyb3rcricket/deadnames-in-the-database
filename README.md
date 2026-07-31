@@ -35,7 +35,7 @@ evidence available, the concepts used, and the gaps that remain. Here,
 organizations, and rules work together.
 
 The initial scope is the United States and material published from January 1,
-2010, through the final search date. The five-source pilot will apply that date
+2010, through the final search date. The five-source pilot applied that date
 range without exceptions; possible pre-2010 foundational sources are deferred
 until later citation tracing and protocol review.
 
@@ -50,20 +50,23 @@ Journal and review articles, standards, government documents, implementation
 reports, professional guidance, and commentary or editorials will be identified
 by broad document type. Research methods will be recorded separately.
 Commentary may provide context but will not be presented as empirical findings.
-See [PROTOCOL.md](PROTOCOL.md) for the complete Draft 0.2 methods.
+See [PROTOCOL.md](PROTOCOL.md) for the complete Draft 0.3 methods.
 
-The first pilot will use one documented PubMed search and five nonduplicate,
+The first pilot used one documented PubMed search and five nonduplicate,
 full-text candidate sources selected in search-result order after
 human-approved title-and-abstract screening. The candidates do not all have to
-receive final inclusion after full-text review.
+receive final inclusion after full-text review. The pilot is complete; its
+methods lessons have been incorporated prospectively without changing its
+screening decisions.
 
 ## Current status
 
-The repository is in the **Draft 0.2 pre-pilot stage**. The eligibility rules,
-pilot selection method, screening records, and claim-level extraction structure
-have been clarified. Searches have not yet been run, sources have not been
-screened, and findings have not been established. All findings remain
-preliminary until a numbered project release is published.
+The repository is in the **Draft 0.3 post-pilot stage**. Search S001 and the
+five-source full-text screening pilot are complete. The protocol, screening
+schema, templates, and workflow now incorporate the pilot clarifications before
+evidence extraction or screening of the remaining S001 records. Evidence
+extraction and findings have not begun. All later findings remain preliminary
+until a numbered project release is published.
 
 ## Repository map
 
@@ -71,8 +74,9 @@ preliminary until a numbered project release is published.
   limitations.
 - `templates/` contains reusable forms for searching, screening, reviewing
   evidence, and drafting.
-- `data/` contains structured CSV tables and their codebook. The current tables
-  contain headers only.
+- `data/` contains structured CSV tables and their codebook. The search and
+  screening tables contain records; the evidence table remains header-only
+  until approved evidence extraction begins.
 - `figures/` will contain original or properly licensed figures.
 - `references/` records citation-management rules and may contain public
   reference materials.
@@ -109,5 +113,5 @@ software added later may require a separate software license.
 ## Contributing
 
 Suggestions and corrections are welcome under the safeguards in
-[CONTRIBUTING.md](CONTRIBUTING.md). The protocol should be reviewed and refined
-before evidence collection begins.
+[CONTRIBUTING.md](CONTRIBUTING.md). Material protocol changes should be reviewed
+and recorded before the affected screening or evidence work begins.
