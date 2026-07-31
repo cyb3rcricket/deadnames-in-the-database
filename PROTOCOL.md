@@ -5,8 +5,9 @@
 *Deadnames in the Database: A Scoping Review and Sociotechnical Analysis of
 Chosen-Name Failures in U.S. Healthcare Information Systems*
 
-**Protocol status:** Draft 0.2, for five-source pilot review before evidence
-collection.
+**Protocol status:** Draft 0.3, revised after the five-source full-text
+screening pilot and before evidence extraction or screening the remaining S001
+records.
 
 ## Background
 
@@ -91,6 +92,13 @@ International sources without a separable or documented U.S. connection are
 excluded from the formal evidence set. For multinational sources, the
 screening record and extraction must identify the usable U.S.-specific portion.
 
+The qualifying U.S. connection must be documented within the source being
+screened. A separate external source may identify a new candidate document but
+cannot confer U.S. eligibility on the original source. Government, standards,
+certification, or adoption documents discovered through another source must
+receive their own provenance, record, screening decision, and source ID before
+formal use.
+
 ## Date range
 
 The pilot publication range is **January 1, 2010, through the final search
@@ -121,6 +129,30 @@ professional reasoning relevant to the question. They must be labeled as
 commentary or contextual evidence and must not be presented as empirical
 findings.
 
+### Evidence-type limits
+
+Different forms of evidence establish different things:
+
+- a recommendation does not establish adoption, implementation,
+  effectiveness, or outcomes;
+- a technical or regulatory requirement does not establish compliance;
+- a documented implementation does not establish effectiveness unless it was
+  evaluated;
+- qualitative reports establish experiences and interpretations, not
+  prevalence; and
+- review synthesis is secondary evidence, not a primary result.
+
+### Secondary-source handling
+
+A review may support claims about its methods, scope, source mapping, authors'
+synthesis, recommendations, and stated evidence gaps. Before using a specific
+quantitative, causal, implementation, outcome, or U.S.-specific claim, verify
+the underlying source. Screen an underlying source as a separate record when it
+will materially support a formal claim or requires direct appraisal. Do not use
+an untraceable or miscited result as established evidence, and do not
+characterize a multinational synthesis as U.S. evidence merely because some
+included sources are American.
+
 ## Inclusion criteria
 
 A source must satisfy all required inclusion criteria. For formal inclusion, it
@@ -128,6 +160,13 @@ must have an explicit, extractable connection among transgender or
 gender-diverse people; chosen, used, affirmed, preferred, former, historical,
 or legal-name handling; and a healthcare information system, setting,
 document, standard, or workflow.
+
+An explicit, attributable, and extractable name-handling recommendation may
+satisfy inclusion even when brief, provided it identifies transgender or
+gender-diverse people and a distinct healthcare behavior, document, system,
+standard, or workflow. A passing courtesy mention without a distinct
+name-handling proposition does not qualify. Brevity limits how the source may
+be used but does not automatically make it ineligible.
 
 A source is included only when it:
 
@@ -141,6 +180,16 @@ A source is included only when it:
 6. is available in English for this initial review.
 
 Final criteria may be narrowed after the pilot and must then be documented.
+
+### Name-specific attribution
+
+Record a name-related claim only when the source explicitly attributes the
+requirement, behavior, failure, consequence, safeguard, or other finding to
+name handling. Do not transfer findings about pronouns, gender markers,
+honorifics, general misgendering, or broader discrimination to name handling
+unless the source explicitly makes that connection. When names and other
+identity elements are bundled, record only the combined claim supported and
+state that name-specific effects cannot be isolated.
 
 ## Exclusion criteria
 
@@ -196,14 +245,16 @@ be logged rather than silently applied.
 2. Identify and record duplicates without erasing the audit trail, then assign
    each unique source a stable source ID such as `SRC0001`.
 3. Screen titles and abstracts against the criteria.
-4. Keep AI recommendations separate from human decisions. An AI recommendation
-   records the applicable criterion, reason, information still needed, and
-   confidence.
+4. Keep AI recommendations separate from human decisions at both title-and-
+   abstract and full-text stages. An AI recommendation records the applicable
+   criterion, reason, information still needed, and confidence.
 5. Tommi records or approves the human title-and-abstract decision.
 6. Record full-text access status separately from screening decisions.
 7. Retrieve and screen accessible full texts for retained records.
 8. Tommi records or approves the human full-text decision and reason.
-9. Flag uncertain or difficult cases for another review when possible.
+9. Flag uncertain or difficult cases for another review when possible. Every
+   stage-specific `yes` must have a stage-specific reason; use
+   `not_yet_assessed` rather than inferring a reason that was not approved.
 
 As a single-researcher project, initial screening may be performed by one
 reviewer. A pilot sample should be checked with an advisor or qualified second
@@ -225,9 +276,14 @@ they support the working thesis.
 Each evidence-table row represents one source-claim pair. Use a stable
 extraction ID such as `EXT0001` and claim ID such as `CLM0001`.
 
+Do not begin a source review or evidence extraction until Tommi has approved a
+human full-text decision of `include`. Contextual retention or citation tracing
+does not authorize formal evidence extraction.
+
 For each included source and claim:
 
-1. identify its source type, design, population, setting, and system;
+1. identify its source type, evidence basis, design, population, setting, and
+   system;
 2. record what the source directly reports, with page or section locations;
 3. separate author conclusions from the researcher's inferences;
 4. record unknowns and claims the source cannot support;
@@ -239,6 +295,11 @@ For each included source and claim:
    short rationale;
 8. note limitations and uncertainty; and
 9. enter comparable fields in `data/evidence-table.csv`.
+
+Use separate extraction rows when materially different claims rely on
+different evidence bases, such as participant reports, professional
+recommendations, technical requirements, documented implementations, or
+review synthesis.
 
 Extraction should use the source-review and evidence-note templates. Brief
 quotations must be exact, necessary, and located by page or section.
@@ -313,6 +374,7 @@ claims require appropriate expert review. See [docs/LIMITATIONS.md](docs/LIMITAT
 | --- | --- | --- | --- |
 | 0.1 | 2026-07-28 | Created the starting protocol. | Establish a reviewable plan before evidence collection. |
 | 0.2 | 2026-07-28 | Clarified formal eligibility, healthcare and U.S. boundaries, abstract-only handling, pilot sampling, record and source IDs, human approval, and claim-level extraction. | Resolve pre-pilot ambiguities before any search or screening begins. |
+| 0.3 | 2026-07-31 | Added post-pilot clarifications for the minimum name-handling threshold, source-bounded U.S. relevance, name-specific attribution, secondary-source verification, evidence-type limits, stage-specific review audit fields, and the human-inclusion gate for extraction. | Apply lessons from the completed five-source full-text screening pilot prospectively before evidence extraction or screening the remaining S001 records; no pilot decision was changed. |
 
 Future entries should state whether a change occurred before or after searches
 or screening and what effect it may have on the review.

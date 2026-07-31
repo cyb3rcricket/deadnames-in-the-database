@@ -1,9 +1,12 @@
 # Source Review
 
-Complete this form from the source itself. Distinguish direct reporting, author
-conclusions, and researcher interpretation. Brief quotations must be copied
-accurately and accompanied by a page number, section heading, paragraph number,
-table, figure, or other usable location. Do not paste long copyrighted passages.
+Use this form only after Tommi has approved a human full-text decision of
+`include`. Contextual retention or citation tracing does not authorize formal
+evidence extraction. Complete the form from the source itself. Distinguish
+direct reporting, author conclusions, researcher interpretation, unknowns, and
+unsupported claims. Brief quotations must be copied accurately and accompanied
+by a page number, section heading, paragraph number, table, figure, or other
+usable location. Do not paste long copyrighted passages.
 
 ## Identification
 
@@ -14,6 +17,7 @@ table, figure, or other usable location. Do not paste long copyrighted passages.
 - **Full citation:**
 - **DOI or stable link:**
 - **Source type:** <!-- Use a codebook category. -->
+- **Evidence basis:** <!-- Use a codebook category; use separate extraction rows for materially different claims with different bases. -->
 - **Evidence strength:** <!-- high, moderate, low, or unclear. -->
 - **Evidence-strength rationale:** <!-- Required for every rating. -->
 - **Human verification status:** <!-- not_yet_assessed, pending, or verified. -->

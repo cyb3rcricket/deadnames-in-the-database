@@ -57,7 +57,11 @@ Compare each title and abstract with the protocol criteria. Keep an AI
 recommendation separate from Tommi's human decision. An AI recommendation must
 identify the applicable criterion, reason, information still needed, and
 confidence. Tommi must approve a decision before it is official. Flag hard
-decisions for another review when possible.
+decisions for another review when possible. A passing courtesy mention does not
+qualify without a distinct, attributable name-handling proposition. Do not
+transfer findings about pronouns, gender markers, honorifics, general
+misgendering, or broader discrimination to name handling unless the source
+explicitly makes that connection.
 
 **Output:** first-stage decisions in the screening log.
 
@@ -68,7 +72,13 @@ accessible full texts for the records retained, apply the same criteria, and
 give a specific reason for each exclusion. An abstract-only record remains
 `uncertain` during the pilot and cannot receive final inclusion. A full-text
 exclusion is a scope decision, not a statement that a source is untrue or
-unimportant.
+unimportant. Keep provisional AI full-text recommendations separate from
+Tommi's human decisions and record the applicable criterion, reason,
+information needed, and confidence. The qualifying U.S. connection must be
+documented within the source being screened; another document may identify a
+new candidate but cannot confer eligibility. Every stage-specific additional-
+review `yes` must have its own approved reason. Use `not_yet_assessed` when no
+such reason has been approved.
 
 **Output:** final screening decisions and exclusion reasons.
 
@@ -78,7 +88,24 @@ Use the templates and evidence table to record comparable information. Each
 evidence-table row represents one source-claim pair with its own extraction and
 claim IDs. Include page or section locations. Keep direct reporting, author
 conclusions, researcher inference, unknowns, and unsupported claims separate.
-Every evidence-strength rating requires a short rationale.
+Every evidence-strength rating requires a short rationale. Do not begin a
+source review or evidence extraction until Tommi has approved a human full-text
+decision of `include`.
+
+Record the evidence basis for each claim. A recommendation does not establish
+adoption, implementation, effectiveness, or outcomes; a technical or regulatory
+requirement does not establish compliance; a documented implementation does
+not establish effectiveness unless evaluated; qualitative reports do not
+establish prevalence; and review synthesis is secondary evidence.
+
+Use a review for its methods, scope, source mapping, authors' synthesis,
+recommendations, and stated evidence gaps. Verify the underlying source before
+using a specific quantitative, causal, implementation, outcome, or U.S.-
+specific claim. Screen an underlying source separately when it will materially
+support a formal claim or requires direct appraisal. Do not use untraceable or
+miscited results as established evidence, and do not characterize a
+multinational synthesis as U.S. evidence merely because some included sources
+are American.
 
 **Output:** source reviews, evidence notes, and populated evidence-table rows.
 
