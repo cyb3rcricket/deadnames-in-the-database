@@ -92,6 +92,28 @@ Every evidence-strength rating requires a short rationale. Do not begin a
 source review or evidence extraction until Tommi has approved a human full-text
 decision of `include`.
 
+Create one source-level review for each formally extracted source. Store it at
+`extraction/source-reviews/SRC####.md`, using the source ID as the filename. A
+source with multiple extracted claims still receives only one source-review
+file. Its claim crosswalk must contain one row for every formal evidence-table
+row from that source, pairing one extraction ID with one claim ID in ascending
+numeric order. Each pair and evidence-note path must agree exactly with the
+evidence table and the corresponding filename. Do not use combined or
+semicolon-separated ID lists instead of crosswalk rows.
+
+Create one claim-specific evidence note for every evidence-table row and
+source-claim extraction pair. Store it at
+`extraction/evidence-notes/EXT####-CLM####.md`; the filename, single extraction
+ID, and single claim ID must match one another and the evidence table exactly.
+Materially distinct propositions or evidence bases require separate evidence
+notes. `SRC####`, `EXT####`, and `CLM####` are neutral format placeholders and
+are not assigned identifiers.
+
+A source review may retain a non-extracted contextual example or limitation
+without giving it an extraction ID, claim ID, evidence-table row, or evidence
+note. This convention does not authorize Candidate D from REC0001 for formal
+extraction.
+
 Record the evidence basis for each claim. A recommendation does not establish
 adoption, implementation, effectiveness, or outcomes; a technical or regulatory
 requirement does not establish compliance; a documented implementation does

@@ -7,13 +7,18 @@ does not authorize formal evidence extraction.
 This form prevents an important research error: treating interpretation as
 though a source reported it directly. Use precise page or section locations.
 Materially different claims that rely on different evidence bases require
-separate source-claim extraction records.
+separate source-claim extraction records and separate evidence notes. Each note
+must correspond to exactly one evidence-table row, contain exactly one
+extraction ID and one claim ID, and be saved as
+`extraction/evidence-notes/EXT####-CLM####.md`. The IDs in the filename, note,
+and evidence table must match exactly. `SRC####`, `EXT####`, and `CLM####` are
+neutral format placeholders, not assigned identifiers.
 
 ## Source
 
-- **Extraction ID:** <!-- EXT0001 format. -->
-- **Source ID:**
-- **Claim ID:** <!-- CLM0001 format. -->
+- **Extraction ID:** <!-- Exactly one EXT#### identifier; must match the filename and evidence-table row. -->
+- **Source ID:** <!-- Exactly one SRC#### identifier. -->
+- **Claim ID:** <!-- Exactly one CLM#### identifier; must match the filename and evidence-table row. -->
 - **Short citation:**
 - **Topic or claim being assessed:**
 - **Evidence basis:** <!-- participant_report, empirical_observation, professional_recommendation, professional_consensus, technical_requirement, regulatory_requirement, documented_implementation, review_synthesis, or commentary_reasoning. -->

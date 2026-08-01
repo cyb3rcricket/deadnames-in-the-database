@@ -2,25 +2,38 @@
 
 Use this form only after Tommi has approved a human full-text decision of
 `include`. Contextual retention or citation tracing does not authorize formal
-evidence extraction. Complete the form from the source itself. Distinguish
-direct reporting, author conclusions, researcher interpretation, unknowns, and
-unsupported claims. Brief quotations must be copied accurately and accompanied
-by a page number, section heading, paragraph number, table, figure, or other
-usable location. Do not paste long copyrighted passages.
+evidence extraction. Create one source-level review per formally extracted
+source and save it as `extraction/source-reviews/SRC####.md`. A source with
+multiple extracted claims still receives only one source-review file. Complete
+the form from the source itself. Distinguish direct reporting, author
+conclusions, researcher interpretation, unknowns, and unsupported claims.
+Brief quotations must be copied accurately and accompanied by a page number,
+section heading, paragraph number, table, figure, or other usable location. Do
+not paste long copyrighted passages. `SRC####`, `EXT####`, and `CLM####` are
+neutral format placeholders, not assigned identifiers.
 
 ## Identification
 
-- **Extraction ID:** <!-- EXT0001 format. -->
-- **Source ID:** <!-- SRC0001 format. -->
-- **Claim ID:** <!-- CLM0001 format. -->
-- **Claim topic:**
+- **Source ID:** <!-- SRC#### format; must match the filename. -->
+- **Source-review topic:**
 - **Full citation:**
 - **DOI or stable link:**
 - **Source type:** <!-- Use a codebook category. -->
-- **Evidence basis:** <!-- Use a codebook category; use separate extraction rows for materially different claims with different bases. -->
-- **Evidence strength:** <!-- high, moderate, low, or unclear. -->
-- **Evidence-strength rationale:** <!-- Required for every rating. -->
-- **Human verification status:** <!-- not_yet_assessed, pending, or verified. -->
+- **Evidence bases represented:** <!-- Summarize the claim-level categories; exact values belong in the evidence table and linked evidence notes. -->
+- **Claim-level evidence-strength overview:** <!-- Do not assign one source-wide rating. -->
+- **Claim-level human-verification overview:** <!-- Do not treat source approval as verification of every extraction. -->
+
+## Claim crosswalk
+
+Add one row for every formal evidence-table row from this source. Pair each
+extraction ID positionally with exactly one claim ID, list rows in ascending
+numeric order, and make every ID and path agree exactly with the evidence table
+and evidence-note filename. Do not substitute combined or semicolon-separated
+ID lists for individual rows.
+
+| Extraction ID | Claim ID | Short claim label | Evidence-note path |
+| --- | --- | --- | --- |
+| EXT#### | CLM#### |  | `extraction/evidence-notes/EXT####-CLM####.md` |
 
 ## Study or source details
 
@@ -51,6 +64,7 @@ usable location. Do not paste long copyrighted passages.
 - **Question that would resolve it:**
 - **Claims the source cannot support:**
 - **Why those claims are not supported:**
+- **Non-extracted contextual examples or limitations:** <!-- May be retained without an EXT ID, CLM ID, evidence-table row, or evidence-note file; contextual retention does not authorize formal extraction. -->
 
 ## Important quotations
 
