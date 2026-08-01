@@ -50,7 +50,7 @@ Journal and review articles, standards, government documents, implementation
 reports, professional guidance, and commentary or editorials will be identified
 by broad document type. Research methods will be recorded separately.
 Commentary may provide context but will not be presented as empirical findings.
-See [PROTOCOL.md](PROTOCOL.md) for the complete Draft 0.3 methods.
+See [PROTOCOL.md](PROTOCOL.md) for the complete Draft 0.4 methods.
 
 The first pilot used one documented PubMed search and five nonduplicate,
 full-text candidate sources selected in search-result order after
@@ -61,11 +61,12 @@ screening decisions.
 
 ## Current status
 
-The repository is in the **Draft 0.3 post-pilot stage**. Search S001 and the
+The repository is in the **Draft 0.4 extraction stage**. Search S001 and the
 five-source full-text screening pilot are complete. The protocol, screening
-schema, templates, and workflow now incorporate the pilot clarifications before
-evidence extraction or screening of the remaining S001 records. Evidence
-extraction and findings have not begun. All later findings remain preliminary
+schema, templates, and workflow incorporate the pilot clarifications. Formal
+evidence extraction has begun: three claim-level evidence rows from REC0001 /
+SRC0001 have been extracted and human-verified. Screening and extraction of
+additional included records remain in progress. All findings remain preliminary
 until a numbered project release is published.
 
 ## Repository map
@@ -74,9 +75,9 @@ until a numbered project release is published.
   limitations.
 - `templates/` contains reusable forms for searching, screening, reviewing
   evidence, and drafting.
-- `data/` contains structured CSV tables and their codebook. The search and
-  screening tables contain records; the evidence table remains header-only
-  until approved evidence extraction begins.
+- `data/` contains structured CSV tables and their codebook. The search,
+  screening, and evidence tables contain records; the evidence table currently
+  includes three human-verified claim-level extractions from SRC0001.
 - `figures/` will contain original or properly licensed figures.
 - `references/` records citation-management rules and may contain public
   reference materials.
