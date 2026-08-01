@@ -77,7 +77,17 @@ different evidence location, interpretation, or strength assessment.
 | `evidence_strength_rationale` | Short explanation for the evidence-strength rating. | Required free text for every rating. |
 | `page_or_section` | Location supporting the extraction. | Page, section, paragraph, table, figure, or standard clause. |
 | `human_verification_status` | Whether Tommi has checked this extraction against the original source. | `not_yet_assessed`, `pending`, or `verified`. AI-prepared extractions remain `not_yet_assessed` or `pending` until Tommi verifies them. |
+| `human_verified_by` | Person who personally completed final claim-level verification. | Person name or consistent public initials. Required and nonempty when `human_verification_status` is `verified`; otherwise empty. |
+| `human_verification_date` | Date final claim-level verification was completed. | ISO date in `YYYY-MM-DD` format. Required and nonempty when `human_verification_status` is `verified`; otherwise empty. |
 | `researcher_notes` | Audit notes, applicability limits, conflicts, or follow-up. | Free text; label inference and uncertainty. |
+
+When `human_verification_status` is `pending` or `not_yet_assessed`, both
+`human_verified_by` and `human_verification_date` must remain empty. When the
+status is `verified`, both provenance fields are required and must be recorded
+simultaneously. Screening approval, full-text inclusion, candidate approval,
+AI review, and extraction completion do not constitute final human
+verification. Do not populate verifier metadata prospectively or infer it from
+Git authorship.
 
 ## `screening-log.csv`
 

@@ -109,6 +109,18 @@ Materially distinct propositions or evidence bases require separate evidence
 notes. `SRC####`, `EXT####`, and `CLM####` are neutral format placeholders and
 are not assigned identifiers.
 
+Final human verification occurs at the claim level and is distinct from
+screening approval and source-level review. A human must review the completed
+evidence-table row and its matching evidence note against the source. Upon
+approval, change `human_verification_status` from `pending` to `verified` and
+record `human_verified_by` and `human_verification_date` simultaneously. The
+CSV row and evidence note must agree exactly. If a verified record is later
+revised in a way that materially affects the claim or evidence assessment,
+return `human_verification_status` to `pending` and clear both provenance fields
+until the revised record is verified again. Screening approval, full-text
+inclusion, candidate approval, AI review, and extraction completion do not
+substitute for this final claim-level verification.
+
 A source review may retain a non-extracted contextual example or limitation
 without giving it an extraction ID, claim ID, evidence-table row, or evidence
 note. This convention does not authorize Candidate D from REC0001 for formal
