@@ -1,7 +1,13 @@
 # Evidence Note
 
+Use this form for formal evidence extraction only after Tommi has approved a
+human full-text decision of `include`. Contextual retention or citation tracing
+does not authorize formal evidence extraction.
+
 This form prevents an important research error: treating interpretation as
 though a source reported it directly. Use precise page or section locations.
+Materially different claims that rely on different evidence bases require
+separate source-claim extraction records.
 
 ## Source
 
@@ -10,6 +16,7 @@ though a source reported it directly. Use precise page or section locations.
 - **Claim ID:** <!-- CLM0001 format. -->
 - **Short citation:**
 - **Topic or claim being assessed:**
+- **Evidence basis:** <!-- participant_report, empirical_observation, professional_recommendation, professional_consensus, technical_requirement, regulatory_requirement, documented_implementation, review_synthesis, or commentary_reasoning. -->
 
 ## What the source directly reports
 
