@@ -5,8 +5,8 @@
 *Deadnames in the Database: A Scoping Review and Sociotechnical Analysis of
 Chosen-Name Failures in U.S. Healthcare Information Systems*
 
-**Protocol status:** Draft 0.3, revised after the five-source full-text
-screening pilot and before evidence extraction or screening the remaining S001
+**Protocol status:** Draft 0.4, revised after the REC0001 evidence-extraction
+dry run and before formal evidence extraction or screening the remaining S001
 records.
 
 ## Background
@@ -98,6 +98,20 @@ cannot confer U.S. eligibility on the original source. Government, standards,
 certification, or adoption documents discovered through another source must
 receive their own provenance, record, screening decision, and source ID before
 formal use.
+
+At extraction, classify the geographic applicability of each claim rather than
+assigning one undifferentiated geographic label to the source. Use
+`us_specific` when the claim is directly situated in, derived from, or
+explicitly applicable to the United States; `multinational_separable_us` when a
+multinational source supports the claim with clearly separable U.S.-specific
+material; `international_guidance_us_relevant` when international guidance or
+consensus is relevant to U.S. healthcare and that relevance is documented
+within the screened source, but the claim does not establish U.S. adoption,
+implementation, compliance, effectiveness, or outcomes; and `unclear` when the
+screened source does not permit reliable classification. This claim-level field
+describes geographic basis and limits; it does not convert international
+guidance into U.S. empirical evidence. A separate external source cannot confer
+geographic applicability on a claim extracted from the screened source.
 
 ## Date range
 
@@ -282,15 +296,15 @@ does not authorize formal evidence extraction.
 
 For each included source and claim:
 
-1. identify its source type, evidence basis, design, population, setting, and
-   system;
+1. identify its source type, evidence basis, design, population, geographic
+   applicability, setting, and system;
 2. record what the source directly reports, with page or section locations;
 3. separate author conclusions from the researcher's inferences;
 4. record unknowns and claims the source cannot support;
 5. distinguish causes proposed by the source from causes proposed by the
    researcher;
-6. classify the failure stage, documented consequence, and recommended
-   solution;
+6. classify the documented failure stage, the stage targeted by any safeguard,
+   the documented consequence, and the recommended solution;
 7. assess evidence strength in relation to the claim being made and give a
    short rationale;
 8. note limitations and uncertainty; and
@@ -300,6 +314,17 @@ Use separate extraction rows when materially different claims rely on
 different evidence bases, such as participant reports, professional
 recommendations, technical requirements, documented implementations, or
 review synthesis.
+
+Record `failure_stage` as the lifecycle stage where a documented failure
+occurred. Record `safeguard_target_stage` as the lifecycle stage where a
+recommendation, requirement, safeguard, or proposed solution is intended to
+operate. A recommendation may therefore have `failure_stage=not_applicable`
+while having a substantive `safeguard_target_stage`. A targeted stage does not
+establish adoption, implementation, effectiveness, or outcomes. Use multiple
+safeguard stages only when one recommendation materially targets more than one
+stage; separate them with semicolons, remove duplicates, and list them in the
+lifecycle order used below. Use `unclear` rather than inferring a stage the
+source does not support.
 
 Extraction should use the source-review and evidence-note templates. Brief
 quotations must be exact, necessary, and located by page or section.
@@ -375,6 +400,7 @@ claims require appropriate expert review. See [docs/LIMITATIONS.md](docs/LIMITAT
 | 0.1 | 2026-07-28 | Created the starting protocol. | Establish a reviewable plan before evidence collection. |
 | 0.2 | 2026-07-28 | Clarified formal eligibility, healthcare and U.S. boundaries, abstract-only handling, pilot sampling, record and source IDs, human approval, and claim-level extraction. | Resolve pre-pilot ambiguities before any search or screening begins. |
 | 0.3 | 2026-07-31 | Added post-pilot clarifications for the minimum name-handling threshold, source-bounded U.S. relevance, name-specific attribution, secondary-source verification, evidence-type limits, stage-specific review audit fields, and the human-inclusion gate for extraction. | Apply lessons from the completed five-source full-text screening pilot prospectively before evidence extraction or screening the remaining S001 records; no pilot decision was changed. |
+| 0.4 | 2026-08-01 | Added claim-level `geographic_applicability` and separated documented `failure_stage` from `safeguard_target_stage`. | Apply the REC0001 extraction dry-run lessons prospectively before formal evidence extraction. This clarification changes no screening decision, adds no retrospective evidence, and does not alter the source-bounded U.S.-relevance rule; recommendations still do not establish adoption, implementation, compliance, effectiveness, or outcomes. |
 
 Future entries should state whether a change occurred before or after searches
 or screening and what effect it may have on the review.

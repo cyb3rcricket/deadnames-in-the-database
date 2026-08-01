@@ -17,6 +17,7 @@ separate source-claim extraction records.
 - **Short citation:**
 - **Topic or claim being assessed:**
 - **Evidence basis:** <!-- participant_report, empirical_observation, professional_recommendation, professional_consensus, technical_requirement, regulatory_requirement, documented_implementation, review_synthesis, or commentary_reasoning. -->
+- **Geographic applicability (`geographic_applicability`):** <!-- `us_specific`, `multinational_separable_us`, `international_guidance_us_relevant`, or `unclear`. Classify this claim from the screened source itself; an external source cannot confer applicability. -->
 
 ## What the source directly reports
 
@@ -65,5 +66,7 @@ methods, or evidence in this source.
 ## Use in the project
 
 - **Possible manuscript section:**
-- **Relevant failure category:**
+- **Failure stage:** <!-- capture, storage, display, exchange, downstream_document, access_control, correction_synchronization, governance, unclear, or not_applicable. -->
+- **Recommended solution:**
+- **Safeguard target stage (`safeguard_target_stage`):** <!-- `capture`, `storage`, `display`, `exchange`, `downstream_document`, `access_control`, `correction_synchronization`, `governance`, `unclear`, or `not_applicable`. For multiple material targets, separate with semicolons, remove duplicates, and preserve lifecycle order. A target does not establish a documented failure, adoption, implementation, effectiveness, or outcomes. -->
 - **Contrary or limiting evidence to retain:**
