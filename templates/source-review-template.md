@@ -26,6 +26,7 @@ usable location. Do not paste long copyrighted passages.
 
 - **Research question or stated purpose:**
 - **Population:**
+- **Geographic applicability (`geographic_applicability`):** <!-- `us_specific`, `multinational_separable_us`, `international_guidance_us_relevant`, or `unclear`. Classify this claim from the screened source itself. -->
 - **Healthcare setting:**
 - **System involved:**
 - **Study design or document method:**
@@ -36,11 +37,12 @@ usable location. Do not paste long copyrighted passages.
 - **Author conclusion:**
 - **Researcher inference:**
 - **Chosen-name issue:**
-- **Provisional failure category or categories:**
+- **Failure stage:** <!-- capture, storage, display, exchange, downstream_document, access_control, correction_synchronization, governance, unclear, or not_applicable. -->
 - **Reported consequence:**
 - **Cause proposed by the source:**
 - **Cause proposed by the researcher:**
 - **Recommended solution:**
+- **Safeguard target stage (`safeguard_target_stage`):** <!-- `capture`, `storage`, `display`, `exchange`, `downstream_document`, `access_control`, `correction_synchronization`, `governance`, `unclear`, or `not_applicable`. For multiple material targets, separate with semicolons, remove duplicates, and preserve lifecycle order. A target does not establish a documented failure, adoption, implementation, effectiveness, or outcomes. -->
 - **Relevant page or section:**
 
 ## Unknowns and limits

@@ -98,6 +98,31 @@ requirement does not establish compliance; a documented implementation does
 not establish effectiveness unless evaluated; qualitative reports do not
 establish prevalence; and review synthesis is secondary evidence.
 
+For every claim, record `geographic_applicability` as `us_specific`,
+`multinational_separable_us`, `international_guidance_us_relevant`, or
+`unclear`, and justify it from the screened source itself. This is a claim-level
+classification: it must preserve the boundary between U.S.-specific evidence,
+separable U.S. material in a multinational source, and international guidance
+whose U.S. relevance is documented but that does not establish U.S. adoption,
+implementation, compliance, effectiveness, or outcomes. Use `unclear` instead
+of relying on an external source or researcher inference to supply the claim's
+geographic basis.
+
+Record `failure_stage` where a documented failure occurred and
+`safeguard_target_stage` where a recommendation, requirement, safeguard, or
+proposed solution is explicitly intended to operate. Use `capture`, `storage`,
+`display`, `exchange`, `downstream_document`, `access_control`,
+`correction_synchronization`, `governance`, `unclear`, or `not_applicable`. A
+recommendation can have `failure_stage=not_applicable` and a substantive
+safeguard target. Use multiple target stages only when one recommendation
+materially addresses each stage; separate them with semicolons, remove
+duplicates, and preserve lifecycle order. A target-stage classification does
+not show that a documented failure occurred at that stage or that the safeguard
+was adopted, implemented, effective, or associated with outcomes.
+
+Neither field authorizes claims about adoption, implementation, compliance,
+effectiveness, prevalence, or outcomes.
+
 Use a review for its methods, scope, source mapping, authors' synthesis,
 recommendations, and stated evidence gaps. Verify the underlying source before
 using a specific quantitative, causal, implementation, outcome, or U.S.-
