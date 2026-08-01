@@ -54,6 +54,8 @@ reasoning and keep it visibly separate from the source's own claims.
 - **Rating:** <!-- high, moderate, low, or unclear. -->
 - **Rationale:** <!-- Required for every rating. -->
 - **Human verification status:** <!-- not_yet_assessed, pending, or verified. -->
+- **Human verified by (`human_verified_by`):** <!-- Required and nonempty only when status is verified; otherwise leave empty. -->
+- **Human verification date (`human_verification_date`):** <!-- YYYY-MM-DD; required and nonempty only when status is verified; otherwise leave empty. -->
 
 ## What remains unknown
 
