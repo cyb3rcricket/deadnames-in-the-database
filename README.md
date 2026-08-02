@@ -64,10 +64,11 @@ screening decisions.
 The repository is in the **Draft 0.4 extraction stage**. Search S001 and the
 five-source full-text screening pilot are complete. The protocol, screening
 schema, templates, and workflow incorporate the pilot clarifications. Formal
-evidence extraction has begun: four claim-level evidence rows from REC0001 /
-SRC0001 and REC0002 / SRC0002 have been extracted and human-verified. Screening
-and extraction of additional included records remain in progress. All findings remain preliminary
-until a numbered project release is published.
+evidence extraction has begun: eight claim-level evidence rows across REC0001 /
+SRC0001, REC0002 / SRC0002, and REC0007 / SRC0007 have been extracted and
+human-verified. Screening and extraction of additional included records remain
+in progress. All findings remain preliminary until a numbered project release
+is published.
 
 ## Repository map
 
@@ -77,7 +78,8 @@ until a numbered project release is published.
   evidence, and drafting.
 - `data/` contains structured CSV tables and their codebook. The search,
   screening, and evidence tables contain records; the evidence table currently
-  includes four human-verified claim-level extractions from SRC0001 and SRC0002.
+  includes eight human-verified claim-level extractions across SRC0001, SRC0002,
+  and SRC0007.
 - `figures/` will contain original or properly licensed figures.
 - `references/` records citation-management rules and may contain public
   reference materials.
