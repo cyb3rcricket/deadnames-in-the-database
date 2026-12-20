@@ -50,7 +50,7 @@ Journal and review articles, standards, government documents, implementation
 reports, professional guidance, and commentary or editorials will be identified
 by broad document type. Research methods will be recorded separately.
 Commentary may provide context but will not be presented as empirical findings.
-See [PROTOCOL.md](PROTOCOL.md) for the complete Draft 0.4 methods.
+See [PROTOCOL.md](PROTOCOL.md) for the complete Draft 0.5 methods.
 
 The first pilot used one documented PubMed search and five nonduplicate,
 full-text candidate sources selected in search-result order after
@@ -61,33 +61,62 @@ screening decisions.
 
 ## Current status
 
-The repository is in the **Draft 0.4 extraction stage**. Search S001 and the
-five-source full-text screening pilot are complete. The protocol, screening
-schema, templates, and workflow incorporate the pilot clarifications. Formal
-evidence extraction has begun: eight claim-level evidence rows across REC0001 /
-SRC0001, REC0002 / SRC0002, and REC0007 / SRC0007 have been extracted and
-human-verified. Screening and extraction of additional included records remain
-in progress. All findings remain preliminary until a numbered project release
-is published.
+**Version 1.0 is complete.** The protocol is at Draft 0.5, which froze the
+v1.0 scope at the one completed search, S001 (PubMed, 2026-07-28).
+
+Screening is complete for the 70 records that search returned.
+Title/abstract screening produced 19 include, 22 uncertain, and 29 exclude
+decisions. Full-text decisions were reached for 28 records: 24 include,
+3 exclude, and 1 uncertain. Fourteen records remain unresolved because their
+full texts were not freely available (13 records) or, in one case
+(REC0030), because the source's U.S. connection is documented only in its
+affiliation block, which the protocol's source-bounded rule does not accept.
+
+Extraction is complete: 66 claim-level evidence rows across the 24 included
+sources, and every row has been human-verified by the researcher
+(verification completed 2026-12-20). The manuscript is complete for v1.0,
+and the working analysis is in `docs/ANALYSIS.md`.
+
+Known limitations, stated briefly: v1.0 rests on a single-database search;
+the 14 unresolved records mean the included set is known to be incomplete;
+screening and verification were done by a single researcher, with AI tools
+drafting recommendations and extraction rows but making no decisions; and
+nothing in this review estimates how often any failure occurs. The full
+limitations are in [MANUSCRIPT.md](MANUSCRIPT.md).
+
+## Version 1.0
+
+Version 1.0 is a bounded single-database scoping snapshot: one PubMed search
+(S001, 2026-07-28), screened and extracted in full under protocol Draft 0.5,
+with every extracted claim verified by the researcher. It answers the main
+research question only within those bounds, and its conclusions are stated
+that way on purpose.
+
+A future version would add searches of additional databases and other
+sources, and would take up the 14 unresolved records if their full texts
+are obtained. Until then, those records stay open in the screening log
+rather than being decided from abstracts.
 
 ## Repository map
 
 - `docs/` contains plain-language guidance, workflow, ethics, terminology, and
   limitations.
+- `docs/ANALYSIS.md` contains the working analysis behind the manuscript:
+  the failure taxonomy with its counts and counting method, consequences,
+  standards-versus-implementation gaps, and the recommendation evidence map.
 - `templates/` contains reusable forms for searching, screening, reviewing
   evidence, and drafting.
 - `data/` contains structured CSV tables and their codebook. The search,
-  screening, and evidence tables contain records; the evidence table currently
-  includes eight human-verified claim-level extractions across SRC0001, SRC0002,
-  and SRC0007.
+  screening, and evidence tables contain records; the evidence table contains
+  66 human-verified claim-level extractions across the 24 included sources.
 - `figures/` will contain original or properly licensed figures.
 - `references/` records citation-management rules and may contain public
   reference materials.
-- `PROTOCOL.md` defines the proposed review plan.
+- `PROTOCOL.md` defines the review plan (currently Draft 0.5).
 - `SEARCH_LOG.md` and `data/search-results-register.csv` document each search's
   platform, date, exact query, filters, result order, result count, and export
   details when the search is conducted.
-- `MANUSCRIPT.md` is a structured outline, not a completed paper.
+- `MANUSCRIPT.md` is the completed v1.0 manuscript.
 
 The local `.codex/` directory contains private working context. It is ignored by
 Git and is not part of the public project.
