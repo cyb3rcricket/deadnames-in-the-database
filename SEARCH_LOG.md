@@ -239,3 +239,38 @@ screening the remaining S001 records. They clarify the minimum name-handling
 threshold, require source-bounded U.S. relevance and name-specific attribution,
 define secondary-source and evidence-type limits, and improve stage-specific
 screening audit fields.
+
+### Search `S002`
+
+- **Platform:** Europe PMC (REST API, `resultType=core`)
+- **Date run:** 2026-12-20
+- **Exact query:**
+
+```
+( TITLE_ABS:transgender* OR TITLE_ABS:transsexual* OR TITLE_ABS:"gender diverse" OR TITLE_ABS:"gender-diverse" OR TITLE_ABS:"gender minority" OR TITLE_ABS:"gender minorities" OR TITLE_ABS:nonbinary OR TITLE_ABS:"non-binary" OR TITLE_ABS:"gender nonconforming" OR TITLE_ABS:"gender non-conforming" OR TITLE_ABS:transfeminine OR TITLE_ABS:transmasculine OR TITLE_ABS:"trans feminine" OR TITLE_ABS:"trans masculine" OR TITLE_ABS:"trans person" OR TITLE_ABS:"trans people" OR TITLE_ABS:"trans patient" OR TITLE_ABS:"trans patients" OR TITLE_ABS:TGD ) AND ( TITLE_ABS:"chosen name" OR TITLE_ABS:"chosen names" OR TITLE_ABS:"preferred name" OR TITLE_ABS:"preferred names" OR TITLE_ABS:"affirmed name" OR TITLE_ABS:"affirmed names" OR TITLE_ABS:"used name" OR TITLE_ABS:"used names" OR TITLE_ABS:"name to use" OR TITLE_ABS:"names to use" OR TITLE_ABS:"former name" OR TITLE_ABS:"former names" OR TITLE_ABS:"historical name" OR TITLE_ABS:"historical names" OR TITLE_ABS:"legal name" OR TITLE_ABS:"legal names" OR TITLE_ABS:"birth name" OR TITLE_ABS:"birth names" OR TITLE_ABS:deadnam* ) AND ( TITLE_ABS:"electronic health record" OR TITLE_ABS:"electronic health records" OR TITLE_ABS:"electronic medical record" OR TITLE_ABS:"electronic medical records" OR TITLE_ABS:EHR OR TITLE_ABS:EHRs OR TITLE_ABS:EMR OR TITLE_ABS:EMRs OR TITLE_ABS:"medical record" OR TITLE_ABS:"medical records" OR TITLE_ABS:"health record" OR TITLE_ABS:"health records" OR TITLE_ABS:"patient portal" OR TITLE_ABS:"patient portals" OR TITLE_ABS:"health information system" OR TITLE_ABS:"health information systems" OR TITLE_ABS:"clinical information system" OR TITLE_ABS:"clinical information systems" OR TITLE_ABS:"health information exchange" OR TITLE_ABS:"health information exchanges" OR TITLE_ABS:interoperab* OR TITLE_ABS:registration OR TITLE_ABS:"patient registration" OR TITLE_ABS:"patient matching" OR TITLE_ABS:"identity management" OR TITLE_ABS:"clinical workflow" OR TITLE_ABS:"clinical workflows" OR TITLE_ABS:"healthcare workflow" OR TITLE_ABS:"healthcare workflows" OR TITLE_ABS:"health care workflow" OR TITLE_ABS:"health care workflows" OR TITLE_ABS:"intake form" OR TITLE_ABS:"intake forms" OR TITLE_ABS:wristband* OR TITLE_ABS:healthcare OR TITLE_ABS:"health care" OR TITLE_ABS:clinic* OR TITLE_ABS:hospital* ) AND FIRST_PDATE:[2010-01-01 TO 2026-12-20]
+```
+
+- **Filters:** Publication-date range 2010-01-01 to 2026-12-20 applied in the
+  query via `FIRST_PDATE`. No language clause: Europe PMC's REST search has
+  no equivalent of PubMed's `english[la]`; language is assessed at screening
+  (the protocol requires English for inclusion).
+- **Result order:** Platform default (cursor-paginated, all pages exported).
+- **Results displayed:** 76
+- **Export:** Full JSON of all 76 core records,
+  `references/S002-europepmc-2026-12-20.json`, filed with this entry.
+- **Changes from S001, and why:** Same three concept blocks and the same 76
+  title/abstract terms. Two platform-driven differences. (1) The six MeSH
+  clauses were omitted: Europe PMC's REST search does not support MeSH field
+  searching (`MESH_TERM` returned zero results in testing on 2026-12-20,
+  including for a single common descriptor). Effect: S002 can miss records
+  that PubMed caught on MeSH indexing alone. (2) The end date extends to the
+  S002 run date (2026-12-20) instead of S001's 2026-07-28, per the protocol's
+  "through the final search date" range.
+- **Deduplication:** Matched against S001 on PMID, then DOI, then normalized
+  title. 65 of the 76 results
+  duplicate S001 records (65 by PMID, 0 by DOI,
+  0 by title). 11 results are new candidates,
+  assigned REC0071–REC0081 in export order.
+- **Cross-check:** S002 re-found 65 of S001's 70
+  records. The 5 not re-found are listed in the run report; the
+  MeSH omission above is the expected cause. Screening was completed on 2026-12-20: title/abstract decisions 3 include, 3 uncertain, 5 exclude; full-text screening of the retained records produced 2 further includes (REC0075, REC0077) and 2 excludes (REC0080, REC0081), with REC0072 and REC0076 unresolved (paywalled). All 81 records were also re-screened in a blind independent AI screen under Protocol 0.6 (see `blind-screen/`); agreement with the v1.0 title/abstract decisions was 56/70 (80%), and the researcher adjudicated all 14 disagreements, keeping every original decision.

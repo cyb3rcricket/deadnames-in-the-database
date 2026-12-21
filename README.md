@@ -61,28 +61,37 @@ screening decisions.
 
 ## Current status
 
-**Version 1.0 is complete.** The protocol is at Draft 0.5, which froze the
-v1.0 scope at the one completed search, S001 (PubMed, 2026-07-28).
+**Version 1.1 is complete.** The protocol is at Draft 0.6. Two searches
+have been run: S001 (PubMed, 2026-07-28) and S002 (Europe PMC,
+2026-12-20).
 
-Screening is complete for the 70 records that search returned.
-Title/abstract screening produced 19 include, 22 uncertain, and 29 exclude
-decisions. Full-text decisions were reached for 28 records: 24 include,
-3 exclude, and 1 uncertain. Fourteen records remain unresolved because their
-full texts were not freely available (13 records) or, in one case
-(REC0030), because the source's U.S. connection is documented only in its
-affiliation block, which the protocol's source-bounded rule does not accept.
+Screening covers 81 records cumulatively. S002 returned 76 records, of
+which 65 duplicated S001 records and 11 were new candidates. The new
+candidates produced 3 include, 3 uncertain, and 5 exclude decisions at
+title/abstract; full-text screening of the retained records added 2
+included sources and 2 exclusions, and 2 records (REC0072, REC0076)
+remain unresolved because their full texts are not freely available.
+Under Protocol 0.6, all 81 records were also re-screened in a blind
+independent AI screen that saw no prior decisions; it agreed with 56 of
+the 70 v1.0 title/abstract decisions (80%), and the researcher
+adjudicated all 14 disagreements, keeping every original decision. The
+blind screen is an independent AI screen, not a second human reviewer.
+Sixteen records remain unresolved in total: 15 paywalled (carried on an
+open-access watch list) and REC0030, whose U.S. connection is documented
+only in its affiliation block, which the protocol's source-bounded rule
+does not accept.
 
-Extraction is complete: 66 claim-level evidence rows across the 24 included
+Extraction is complete: 71 claim-level evidence rows across the 26 included
 sources, and every row has been human-verified by the researcher
-(verification completed 2026-12-20). The manuscript is complete for v1.0,
+(verification completed 2026-12-20). The manuscript is complete for v1.1,
 and the working analysis is in `docs/ANALYSIS.md`.
 
-Known limitations, stated briefly: v1.0 rests on a single-database search;
-the 14 unresolved records mean the included set is known to be incomplete;
-screening and verification were done by a single researcher, with AI tools
-drafting recommendations and extraction rows but making no decisions; and
-nothing in this review estimates how often any failure occurs. The full
-limitations are in [MANUSCRIPT.md](MANUSCRIPT.md).
+Known limitations, stated briefly: the 16 unresolved records mean the
+included set is known to be incomplete; screening and verification were
+done by a single researcher, with AI tools drafting recommendations and
+extraction rows but making no decisions; and nothing in this review
+estimates how often any failure occurs. The full limitations are in
+[MANUSCRIPT.md](MANUSCRIPT.md).
 
 ## Version 1.0
 
@@ -97,6 +106,19 @@ sources, and would take up the 14 unresolved records if their full texts
 are obtained. Until then, those records stay open in the screening log
 rather than being decided from abstracts.
 
+## Version 1.1
+
+Version 1.1 (2026-12-20) adds a second search (S002, Europe PMC) under
+protocol Draft 0.6, a blind independent AI re-screen of all 81 records as
+a check on the v1.0 screening decisions, and 5 new evidence rows from 2
+new included sources (26 sources, 71 rows in total). The v1.0
+conclusions stand; the failure-stage pattern (display and capture best
+documented) is strengthened. The S002 search files are in `references/`,
+and the blind-screen packet, results, comparison, and adjudication
+record are in `blind-screen/`. All 14 records open at v1.0 remain
+open; the paywalled set now numbers 15 (the 13 from v1.0 plus REC0072
+and REC0076), carried on an open-access watch list.
+
 ## Repository map
 
 - `docs/` contains plain-language guidance, workflow, ethics, terminology, and
@@ -108,15 +130,15 @@ rather than being decided from abstracts.
   evidence, and drafting.
 - `data/` contains structured CSV tables and their codebook. The search,
   screening, and evidence tables contain records; the evidence table contains
-  66 human-verified claim-level extractions across the 24 included sources.
+  71 human-verified claim-level extractions across the 26 included sources.
 - `figures/` will contain original or properly licensed figures.
 - `references/` records citation-management rules and may contain public
   reference materials.
-- `PROTOCOL.md` defines the review plan (currently Draft 0.5).
+- `PROTOCOL.md` defines the review plan (currently Draft 0.6).
 - `SEARCH_LOG.md` and `data/search-results-register.csv` document each search's
   platform, date, exact query, filters, result order, result count, and export
   details when the search is conducted.
-- `MANUSCRIPT.md` is the completed v1.0 manuscript.
+- `MANUSCRIPT.md` is the completed manuscript (v1.1).
 
 The local `.codex/` directory contains private working context. It is ignored by
 Git and is not part of the public project.
