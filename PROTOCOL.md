@@ -5,9 +5,10 @@
 *Deadnames in the Database: A Scoping Review and Sociotechnical Analysis of
 Chosen-Name Failures in U.S. Healthcare Information Systems*
 
-**Protocol status:** Draft 0.4, revised after the REC0001 evidence-extraction
-dry run and before formal evidence extraction or screening the remaining S001
-records.
+**Protocol status:** Draft 0.6, revised to open v1.1 (a second search and a
+blind independent AI re-screen) after the completed v1.0 release. The v1.0
+scope freeze (0.5) still governs v1.0; its criteria, decisions, and results
+are unchanged.
 
 ## Background
 
@@ -402,6 +403,7 @@ claims require appropriate expert review. See [docs/LIMITATIONS.md](docs/LIMITAT
 | 0.3 | 2026-07-31 | Added post-pilot clarifications for the minimum name-handling threshold, source-bounded U.S. relevance, name-specific attribution, secondary-source verification, evidence-type limits, stage-specific review audit fields, and the human-inclusion gate for extraction. | Apply lessons from the completed five-source full-text screening pilot prospectively before evidence extraction or screening the remaining S001 records; no pilot decision was changed. |
 | 0.4 | 2026-08-01 | Added claim-level `geographic_applicability` and separated documented `failure_stage` from `safeguard_target_stage`. | Apply the REC0001 extraction dry-run lessons prospectively before formal evidence extraction. This clarification changes no screening decision, adds no retrospective evidence, and does not alter the source-bounded U.S.-relevance rule; recommendations still do not establish adoption, implementation, compliance, effectiveness, or outcomes. |
 | 0.5 | 2026-12-20 | Froze the v1.0 review scope at the completed S001 PubMed search (70 records, searched 2026-07-28). No additional searches will be run for v1.0; the review will be completed and reported as a single-database scoping snapshot with that limitation stated. Title/abstract screening of all 70 S001 records was completed on 2026-12-20 (19 include, 23 uncertain, 28 exclude) under the unchanged Draft 0.4 criteria. | Give the independent review a defined, completable v1.0 boundary instead of an open-ended search plan. This revision changes no eligibility criterion and no screening decision; it applies prospectively to the full-text and extraction stages. |
+| 0.6 | 2026-12-20 | Adds search S002 (Europe PMC) as a second database for v1.1; adds a blind independent AI screening pass, with Tommi adjudicating disagreements only; adds automated quote pre-checks before human verification and a scheduled open-access watch on the 14 unresolved records; assigns a tool to each stage. | Reduce v1.0's two biggest stated limits — single-database snapshot and single-reviewer screening — without changing any criterion or any v1.0 result. This revision is prospective: it applies to v1.1 work only. |
 
 Future entries should state whether a change occurred before or after searches
 or screening and what effect it may have on the review.
