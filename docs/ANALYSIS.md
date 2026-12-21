@@ -1,23 +1,31 @@
-# Analysis — Deadnames in the Database (Bounded v1.0)
+# Analysis — Deadnames in the Database (v1.1)
 
-DRAFT — prepared 2026-12-20 from 66 extracted claims (8 human-verified, 58 pending verification). Not a project release.
+Prepared from 71 extracted claims (EXT0001–EXT0071), all human-verified by the researcher (verification completed 2026-12-20). Sections written for v1.0 were updated in place for v1.1 where counts changed; the v1.0 draft of this file carried a stale header describing 58 rows as pending verification, corrected here.
 
 ## 1. What this analysis is built on
 
-- 66 claim-level evidence rows (EXT0001–EXT0066) across 24 included sources
-  (SRC0001, SRC0002, SRC0007, SRC0009, SRC0012, SRC0014, SRC0018, SRC0019,
-  SRC0022, SRC0026, SRC0027, SRC0028, SRC0032, SRC0033, SRC0035, SRC0036,
-  SRC0037, SRC0045, SRC0047, SRC0048, SRC0055, SRC0058, SRC0059, SRC0062).
-- EXT0001–EXT0008 are human-verified. EXT0009–EXT0066 are AI-drafted and
-  pending the researcher's claim-level verification. Every count below is a
-  count of rows in this draft table. Where a claim matters, its verification
-  status matters too, and the text says so.
+- 71 claim-level evidence rows (EXT0001–EXT0071) across 26 included sources
+  (the 24 v1.0 sources - SRC0001, SRC0002, SRC0007, SRC0009, SRC0012,
+  SRC0014, SRC0018, SRC0019, SRC0022, SRC0026, SRC0027, SRC0028, SRC0032,
+  SRC0033, SRC0035, SRC0036, SRC0037, SRC0045, SRC0047, SRC0048, SRC0055,
+  SRC0058, SRC0059, SRC0062 - plus SRC0075 and SRC0077, added by S002).
+- All 71 rows are human-verified by the researcher (the 8 pilot rows in
+  August 2026; the remaining 58 v1.0 rows and the 5 v1.1 rows on
+  2026-12-20). Every count below is a count of rows in the evidence table.
 - Flow: 70 records retrieved (S001, PubMed, 2026-07-28) → title/abstract
   screening 19 include / 22 uncertain / 29 exclude → full-text decisions
   reached for 28 records (24 include, 3 exclude, 1 uncertain) → 14 records
   remain unresolved (13 never reached full-text review because no free full
   text was found; 1, REC0030, was read but its full-text decision stays
   uncertain on the U.S.-relevance rule).
+- v1.1 flow: S002 (Europe PMC, 2026-12-20) returned 76 records → 65
+  duplicates of S001 → 11 new candidates → title/abstract 3 include /
+  3 uncertain / 5 exclude → full-text decisions for 4 records (2 include,
+  2 exclude) → 2 records unresolved (paywalled: REC0072, REC0076).
+  Cumulative: 81 records screened, 26 included sources, 71 rows. A blind
+  independent AI re-screen of all 81 records agreed with 56 of the 70
+  v1.0 title/abstract decisions (80%); the researcher adjudicated all 14
+  disagreements and kept every original decision.
 - Counts describe the reviewed literature. They are not rates of failure in
   U.S. healthcare, and nothing in this analysis converts them into rates.
 
@@ -32,28 +40,28 @@ directly from `evidence-table-full-draft.csv`.
 
 ## 3. The included evidence at a glance
 
-Rows by evidence basis (66 rows):
+Rows by evidence basis (71 rows):
 
 | Evidence basis | Rows |
 | --- | ---: |
-| Participant report | 36 |
+| Participant report | 38 |
 | Professional recommendation | 8 |
 | Documented implementation | 7 |
-| Empirical observation | 6 |
+| Empirical observation | 9 |
 | Professional consensus | 3 |
 | Review synthesis | 3 |
 | Commentary reasoning | 2 |
 | Regulatory requirement | 1 |
 
-Rows by system involved: EHR 21, multiple systems 12, registration 6,
-patient portal 2, not reported 25. The 25 "not reported" rows are the single
+Rows by system involved: EHR 25, multiple systems 12, registration 6,
+patient portal 2, not reported 26. The 26 "not reported" rows are the single
 largest system category, and they limit how far any systems claim can go:
 much of the patient-experience literature reports that a wrong name was used
 without identifying the system, field, or workflow that produced it.
 
 Evidence strength as rated in the table: high 3 (all EXT0001–EXT0003, the
 WPATH consensus recommendations, and "high" there means only that the source
-directly states the recommendation), moderate 50, low 13.
+directly states the recommendation), moderate 52, low 16.
 
 ## 4. Failure taxonomy
 
@@ -63,24 +71,24 @@ synchronization, and governance. The extracted rows support five of them
 with documented failures, leave two with no coded failure row, and add a
 large residue the taxonomy cannot honestly classify.
 
-### 4.1 Documented failure stages (per-stage counting, 66 rows)
+### 4.1 Documented failure stages (per-stage counting, 71 rows)
 
 | Failure stage | Stage assignments | Rows |
 | --- | ---: | --- |
-| Display | 11 | EXT0012, EXT0025*, EXT0026, EXT0038*, EXT0041*, EXT0044, EXT0047*, EXT0054, EXT0059, EXT0060*, EXT0063 |
-| Capture | 6 | EXT0007, EXT0038*, EXT0040, EXT0050, EXT0053, EXT0064 |
+| Display | 14 | EXT0012, EXT0025*, EXT0026, EXT0038*, EXT0041*, EXT0044, EXT0047*, EXT0054, EXT0059, EXT0060*, EXT0063, EXT0068*, EXT0070, EXT0071 |
+| Capture | 7 | EXT0007, EXT0038*, EXT0040, EXT0050, EXT0053, EXT0064, EXT0068* |
 | Exchange | 3 | EXT0041*, EXT0047*, EXT0060* |
 | Storage | 2 | EXT0025*, EXT0060* |
 | Downstream document | 1 | EXT0048 |
-| **Any specific stage** | **23 assignments across 17 rows** | |
+| **Any specific stage** | **27 assignments across 20 rows** | |
 | Unclear | 16 | stage not identifiable from the source |
-| Not applicable | 33 | guidance, recommendations, methods, or positive-experience rows with no failure |
+| Not applicable | 35 | guidance, recommendations, methods, or positive-experience rows with no failure |
 
 Rows marked * carry more than one stage and are counted under each.
 
 ### 4.2 What each supported stage actually contains
 
-**Display (11 assignments) is the best-documented failure stage.** Its rows
+**Display (14 assignments) is the best-documented failure stage.** Its rows
 are concrete and checkable: a chosen name shown in quotation marks beside the
 legal name (EXT0012, commentary; EXT0059, a participant's room display;
 EXT0063, specimen labels — three different facts from three different
@@ -158,13 +166,13 @@ problem" without that split would overstate the table.
 
 ## 5. Safeguard targets
 
-Per-stage counting over `safeguard_target_stage` (45 assignments across 25
-rows; 41 rows carry no safeguard):
+Per-stage counting over `safeguard_target_stage` (47 assignments across 26
+rows; 45 rows carry no safeguard):
 
 | Safeguard stage | Assignments | Anchor rows |
 | --- | ---: | --- |
-| Capture | 19 | EXT0001, EXT0008, EXT0013, EXT0017, EXT0018, EXT0021, EXT0024, EXT0028, EXT0029, EXT0035, EXT0039, EXT0042, EXT0046, EXT0049, EXT0052, EXT0055, EXT0056, EXT0061, EXT0066 |
-| Display | 12 | EXT0003, EXT0013, EXT0018, EXT0024, EXT0035, EXT0039, EXT0042, EXT0044, EXT0046, EXT0055, EXT0056, EXT0061 |
+| Capture | 20 | EXT0001, EXT0008, EXT0013, EXT0017, EXT0018, EXT0021, EXT0024, EXT0028, EXT0029, EXT0035, EXT0039, EXT0042, EXT0046, EXT0049, EXT0052, EXT0055, EXT0056, EXT0061, EXT0066, EXT0068 |
+| Display | 13 | EXT0003, EXT0013, EXT0018, EXT0024, EXT0035, EXT0039, EXT0042, EXT0044, EXT0046, EXT0055, EXT0056, EXT0061, EXT0068 |
 | Storage | 8 | EXT0001, EXT0024, EXT0029, EXT0036, EXT0039, EXT0049, EXT0055, EXT0061 |
 | Exchange | 2 | EXT0036, EXT0046 |
 | Governance | 2 | EXT0004, EXT0062 |
@@ -172,7 +180,7 @@ rows; 41 rows carry no safeguard):
 | Downstream document | 1 | EXT0036 |
 
 The asymmetry with §4 is the pattern: safeguards concentrate at capture
-(19) and display (12), which are also the two best-documented failure
+(20) and display (13), which are also the two best-documented failure
 stages. The literature's recommendations and its documented failures point
 at the same two places. Storage safeguards (8) outnumber storage failures
 (2) because design guidance (WPATH EXT0001, Deutsch EXT0036, the Iowa

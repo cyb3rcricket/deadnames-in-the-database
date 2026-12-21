@@ -1,6 +1,6 @@
 # Deadnames in the Database: A Scoping Review and Sociotechnical Analysis of Chosen-Name Failures in U.S. Healthcare Information Systems
 
-Status: Completed bounded v1.0. Single PubMed search S001 (2026-07-28); protocol Draft 0.5. All 66 extracted claims human-verified by the researcher on 2026-12-20.
+Status: Version 1.1. Two searches: S001 (PubMed, 2026-07-28) and S002 (Europe PMC, 2026-12-20); protocol Draft 0.6. All 71 extracted claims human-verified by the researcher on 2026-12-20.
 
 ## Abstract
 
@@ -11,17 +11,21 @@ capture, preserve, display, exchange, or appropriately restrict transgender
 and gender-diverse patients' chosen names, and what changes could prevent
 those failures.
 
-**Methods.** Scoping review bounded, for this version, to a single PubMed
-search (S001, 2026-07-28) returning 70 records. Screening and extraction
-followed a pre-written protocol (Draft 0.5). AI tools drafted screening
-recommendations and extraction rows; the researcher made every screening
-decision and verified every extracted claim. Claim-level human
-verification of all 66 rows was completed on 2026-12-20.
+**Methods.** Scoping review built on two searches: S001 (PubMed,
+2026-07-28), returning 70 records, and S002 (Europe PMC, 2026-12-20),
+which added 11 new records, for 81 records screened cumulatively.
+Screening and extraction followed a pre-written protocol (Draft 0.5 for
+v1.0; Draft 0.6 for the v1.1 update, which added the second search and a
+blind independent AI re-screen of all 81 records as a check on the v1.0
+screening decisions). AI tools drafted screening recommendations and
+extraction rows; the researcher made every screening decision and
+verified every extracted claim. Claim-level human verification of all
+71 rows was completed on 2026-12-20.
 
-**Results.** Full-text decisions were reached for 28 records; 24 sources
-were included and 66 claim-level evidence rows extracted, all of them
-human-verified by the researcher. Documented failures
-concentrate at display (11 stage assignments) and capture (6); exchange,
+**Results.** Across both searches, 26 sources were included and 71
+claim-level evidence rows extracted, all of them human-verified by the
+researcher. Documented failures
+concentrate at display (14 stage assignments) and capture (7); exchange,
 storage, and downstream-document failures are documented in few rows; no
 included source documents an access-control or correction-synchronization
 failure as such; and 16 rows report deadnaming without identifying the
@@ -128,6 +132,16 @@ project's search log. No additional database, website, or grey-literature
 search was run for this version; that is a stated limitation, not an
 oversight discovered later.
 
+**Version 1.1 search.** A second search, S002, was run on Europe PMC on
+2026-12-20 under protocol Draft 0.6, translating S001's strategy: the
+same three concept blocks and the same 76 title/abstract terms. Europe
+PMC's REST search does not support MeSH field searching, so S001's six
+MeSH clauses were omitted; the platform difference and its expected
+effect are recorded in the search log. S002 returned 76 records: 65
+duplicated S001 records by PMID, and 11 were new candidates
+(REC0071-REC0081). Five S001 records were not re-found, consistent with
+the MeSH omission.
+
 **Eligibility.** Formal inclusion required an explicit, extractable
 connection among transgender or gender-diverse people, chosen-name or
 former-name handling, and a healthcare information system, setting,
@@ -150,15 +164,31 @@ in full but held at uncertain because its U.S. connection is documented
 only in its affiliation block, which the protocol's source-bounded rule
 does not accept.
 
+**Version 1.1 screening.** The 11 new S002 candidates were screened at
+title/abstract (3 include, 3 uncertain, 5 exclude), and the 6 retained
+records at full text (2 include, 2 exclude, 2 unresolved because their
+full texts are paywalled: REC0072 and REC0076). Under Protocol 0.6, all
+81 records were also re-screened in a blind independent AI screen that
+saw the screening packet and criteria but no prior decisions; it agreed
+with the researcher's v1.0 title/abstract decisions on 56 of 70 records
+(80%). The researcher adjudicated all 14 disagreements and kept every
+original decision. The blind screen is reported as an independent AI
+screen, not as a second human reviewer. Fifteen records now remain
+unresolved for lack of a free full text (the 13 from v1.0 plus REC0072
+and REC0076) and are carried on an open-access watch list.
+
 **Extraction and verification.** Each included source was extracted into
 claim-level rows (one row per source-claim pair) using the project's
 codebook, separating what a source directly reports, what its authors
 conclude, what the researcher infers, what remains unknown, and what the
 source cannot support. AI tools drafted the extraction rows, source
 reviews, and evidence notes for the 21 sources included after the pilot.
-Final verification is claim-level and human: all 66 rows are
+Final verification is claim-level and human: all 71 rows are
 human-verified by the researcher. The 8 pilot rows were verified in
-August 2026; the remaining 58 rows were verified on 2026-12-20.
+August 2026; the remaining 58 v1.0 rows and the 5 v1.1 rows were
+verified on 2026-12-20. Each v1.1 extraction row carries a verbatim
+supporting quotation that passed an automated check against the
+retrieved full text before human verification.
 
 **Analysis.** Rows were classified by failure stage and safeguard target
 stage using the protocol's lifecycle categories. Stage counts count a
@@ -173,12 +203,15 @@ produced 24 included sources, 3 exclusions, and 1 uncertain decision;
 14 records (13 paywalled, 1 uncertain after reading) remain unresolved.
 Four of the paywalled records (REC0006, REC0008, REC0034, REC0040) had
 passed title/abstract screening, so the included set is incomplete in a
-specific and named way.
+specific and named way. Version 1.1 screened 11 further records from
+S002: 2 more sources were included (26 in total), 2 records were
+excluded at full text, and 2 (REC0072, REC0076) joined the unresolved
+paywalled set.
 
-**The included set.** The 24 included sources were published from 2013 to
-2026 and produced 66 claim rows. By evidence basis, the rows are:
-participant report 36, professional recommendation 8, documented
-implementation 7, empirical observation 6, professional consensus 3,
+**The included set.** The 26 included sources were published from 2013 to
+2026 and produced 71 claim rows. By evidence basis, the rows are:
+participant report 38, professional recommendation 8, documented
+implementation 7, empirical observation 9, professional consensus 3,
 review synthesis 3, commentary reasoning 2, and regulatory requirement 1.
 By system involved, rows name the EHR in 21 cases, multiple systems in 12,
 registration in 6, and a patient portal in 2; in 25 rows the source does
@@ -225,7 +258,7 @@ documented failures, leaves two empty, and produces a large honestly
 unclassifiable residue. Counts below count a multi-stage row under each of
 its stages.
 
-**Display failures (11 stage assignments)** are the best documented:
+**Display failures (14 stage assignments)** are the best documented. Version 1.1 added three: a patient-identified need for reliable chosen-name display in the EMR and on patient labels (EXT0068), and chosen names omitted from, or inconsistently used across, encounter-note sections (EXT0070, EXT0071):
 quotation-mark display of a chosen name in three distinct forms (EXT0012,
 EXT0059, EXT0063; see Discussion for why these are not one fact), a former
 name on an armband read aloud at verification (EXT0026), waiting-room
@@ -449,17 +482,21 @@ setting, including the settings studied.
 - **Single-database search.** This version rests on one PubMed search.
   Relevant work indexed elsewhere, in grey literature, or in standards
   publications the search did not surface is absent by design.
-- **Fourteen unresolved records.** Thirteen records never reached
-  full-text review because no free full text was found (REC0003, REC0004,
-  REC0006, REC0008, REC0010, REC0013, REC0024, REC0034, REC0040, REC0052,
-  REC0063, REC0067, REC0068), four of which had passed title/abstract
-  screening; one further record (REC0030) remains uncertain after reading.
-  The included set is therefore known to be incomplete.
+- **Sixteen unresolved records.** Fifteen records never reached
+  full-text review because no free full text was found (the thirteen
+  from v1.0 - REC0003, REC0004, REC0006, REC0008, REC0010, REC0013,
+  REC0024, REC0034, REC0040, REC0052, REC0063, REC0067, REC0068 - plus
+  REC0072 and REC0076 from S002); one further record (REC0030) remains
+  uncertain after reading. The included set is therefore known to be
+  incomplete. The fifteen paywalled records are carried on an
+  open-access watch list.
 - **Single-researcher process with AI assistance.** AI tools drafted
   screening recommendations and extraction rows; the researcher made all
   decisions and all completed verifications. There was no independent
-  second screener or extractor and no inter-rater check.
-- **Verification by a single researcher.** All 66 rows completed
+  human second screener or extractor and no inter-rater check; the v1.1
+  blind AI re-screen is a check on the screening decisions, not a
+  substitute for a second human screener.
+- **Verification by a single researcher.** All 71 rows completed
   claim-level human verification (completed 2026-12-20), but the
   researcher who made the screening decisions also performed the
   verification. There was no independent second verifier and no
@@ -481,8 +518,9 @@ setting, including the settings studied.
 
 ## Conclusion
 
-Within the bounds of one PubMed search, 24 included sources, and an
-evidence table of 66 claims, all human-verified by the researcher, the
+Within the bounds of two searches (PubMed and Europe PMC), 26 included
+sources, and an evidence table of 71 claims, all human-verified by the
+researcher, the
 review can answer its main question in part. Chosen-name
 failures are documented most concretely at capture, where fields are
 missing or wrong values enter, and at display, where systems and workflows
